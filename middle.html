@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중학 필수 영단어 1,200 | 데이지 원장</title>
+<meta name="description" content="교육부 2022 개정 중학 필수 영단어 1,200개를 12개 주제로 나눠 원어민 발음으로 듣고, 틀린 문제만 다시 푸는 퀴즈로 외우는 학습 앱.">
+<meta name="theme-color" content="#FBF8F1">
+<link rel="icon" href="./favicon.ico">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#FBF8F1; --card:#FFFFFF; --card-hi:#FFFCF5; --line:#E6DEC8;
+    --gold:#C8A972; --butter:#E9B44C; --ink:#1F1B16; --sub:#756B5E; --mute:#8C7B65;
+    --charcoal:#2B2620; --ok:#3F7A55; --no:#B0563F; --soft:#F6F1E5;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    -webkit-font-smoothing:antialiased;line-height:1.5}
+  body{padding:0 16px calc(34px + env(safe-area-inset-bottom))}
+  .wrap{max-width:460px;margin:0 auto}
+  a{color:inherit}
+
+  header{text-align:center;padding:22px 0 0}
+  .kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#8C734B;letter-spacing:.06em}
+  .kicker i{display:block;width:7px;height:7px;border-radius:2px;background:var(--butter)}
+  h1{margin:8px 0 4px;font-size:21px;font-weight:800;letter-spacing:-.03em}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%,#F3D89B 62%);padding:0 2px}
+  .lead{margin:0;font-size:12.5px;color:var(--sub);word-break:keep-all}
+
+  /* topic chips */
+  .chipbar{margin:14px -16px 0;padding:0 16px 8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .chips{display:flex;gap:6px;width:max-content;padding:2px 0}
+  .chip{font-family:inherit;font-size:12px;font-weight:700;color:#6B6153;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:8px 12px;white-space:nowrap;cursor:pointer;letter-spacing:-.01em}
+  .chip b{font-weight:800;color:#B08A4E;margin-right:4px;font-size:11px}
+  .chip[aria-selected="true"]{background:var(--charcoal);border-color:var(--charcoal);color:#FFF9EC}
+  .chip[aria-selected="true"] b{color:var(--butter)}
+
+  /* tabs */
+  .tabs{display:flex;gap:6px;margin:6px 0 14px;background:#F2EADB;border-radius:14px;padding:4px}
+  .tabs button{flex:1;font-family:inherit;font-size:13.5px;font-weight:700;color:#7A6E5C;background:transparent;border:0;
+    border-radius:11px;padding:11px 0;cursor:pointer;letter-spacing:-.01em}
+  .tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(44,35,22,.10)}
+
+  .panel[hidden]{display:none}
+
+  /* listen */
+  .topichead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 0 10px}
+  .topichead h2{margin:0;font-size:16px;font-weight:800;letter-spacing:-.02em}
+  .topichead p{margin:3px 0 0;font-size:12px;color:var(--mute)}
+  .playall{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;font-family:inherit;font-size:12.5px;font-weight:800;
+    color:#2B2620;background:var(--butter);border:0;border-radius:11px;padding:10px 13px;cursor:pointer}
+  .playall.stop{background:#EFE6D4;color:#6B6153}
+  .playall svg{width:12px;height:12px}
+
+  .wlist{list-style:none;margin:0;padding:0}
+  .wrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 11px;margin-bottom:7px;cursor:pointer;transition:background .12s ease,border-color .12s ease}
+  .wrow:active{background:#FAF6ED}
+  .wrow.on{border-color:var(--gold);background:var(--card-hi)}
+  .spk{flex:0 0 30px;height:30px;border-radius:9px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:#8C734B}
+  .spk svg{width:14px;height:14px}
+  .wrow.on .spk{background:var(--butter);color:#2B2620}
+  .wtxt{flex:1;min-width:0}
+  .w1{display:block;font-size:15px;font-weight:700;letter-spacing:-.01em;line-height:1.3;word-break:break-word}
+  .w1 .alt{font-weight:500;color:var(--mute);font-size:11px}
+  .w2{display:block;font-size:11px;color:#8C8072;margin-top:1px;letter-spacing:.01em}
+  .w3{flex:0 0 auto;max-width:47%;text-align:right;font-size:12px;color:#403A33;word-break:keep-all;line-height:1.35}
+  .w3 .pos{display:inline-block;font-size:10px;font-weight:700;color:#8E826F;margin-right:3px}
+
+  /* quiz */
+  .startcard{background:var(--charcoal);color:#FFF9EC;border-radius:16px;padding:18px 16px}
+  .startcard h2{margin:0 0 6px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+  .startcard p{margin:0 0 14px;font-size:12.5px;line-height:1.6;color:#D9CDB8}
+  .qbtn{display:block;width:100%;font-family:inherit;font-size:14.5px;font-weight:800;border:0;border-radius:12px;padding:14px;
+    cursor:pointer;margin-bottom:8px;background:var(--butter);color:#2B2620;letter-spacing:-.01em}
+  .qbtn.ghost{background:#3A342C;color:#F3E7D2;margin-bottom:0}
+  .qbtn small{display:block;font-size:11px;font-weight:600;opacity:.72;margin-top:2px;letter-spacing:0}
+
+  .qtop{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mute);margin:0 2px 8px}
+  .qtop b{color:var(--ink);font-weight:800}
+  .qbar{height:5px;border-radius:99px;background:#EFE6D4;overflow:hidden;margin:0 2px 14px}
+  .qbar i{display:block;height:100%;background:var(--butter);width:0;transition:width .25s ease}
+
+  .qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+  .qtype{font-size:11px;font-weight:800;color:#9C8B6C;letter-spacing:.08em}
+  .qmain{margin:8px 0 0;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.25;word-break:break-word}
+  .qmain.ko{font-size:20px}
+  .qsub{margin:6px 0 0;font-size:12.5px;color:var(--mute)}
+  .qlisten{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .qlisten button{font-family:inherit;font-size:13px;font-weight:800;background:var(--butter);color:#2B2620;border:0;border-radius:11px;
+    padding:11px 15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+  .qlisten button svg{width:13px;height:13px}
+  .qlisten span{font-size:11.5px;color:var(--mute)}
+
+  .opts{list-style:none;margin:14px 0 0;padding:0}
+  .opt{display:flex;align-items:center;gap:9px;width:100%;font-family:inherit;text-align:left;font-size:14px;font-weight:600;
+    color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 12px;margin-bottom:8px;cursor:pointer;
+    letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+  .opt i{flex:0 0 20px;height:20px;border-radius:6px;background:#F4EEE1;color:#8C734B;font-style:normal;font-size:11px;font-weight:800;
+    display:flex;align-items:center;justify-content:center}
+  .opt:active{background:#FAF6ED}
+  .opt.ok{border-color:#9CC3A8;background:#F1F7F2}
+  .opt.ok i{background:#3F7A55;color:#fff}
+  .opt.no{border-color:#E0B2A4;background:#FCF2EF}
+  .opt.no i{background:#B0563F;color:#fff}
+  .opt[disabled]{cursor:default;opacity:1}
+  .opt.dim{opacity:.55}
+
+  .fb{margin:12px 0 0;border-radius:12px;padding:12px 13px;font-size:12.5px;line-height:1.6;word-break:keep-all}
+  .fb.ok{background:#F1F7F2;border:1px solid #CFE3D6;color:#2F5F42}
+  .fb.no{background:#FCF2EF;border:1px solid #EBCDC4;color:#8E4030}
+  .fb b{font-weight:800}
+  .fb .say{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px;color:#5C5449}
+  .fb .say button{font-family:inherit;font-size:11.5px;font-weight:800;border:1px solid #DCCFB6;background:#fff;color:#6B6153;
+    border-radius:9px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+  .next{width:100%;margin-top:12px;font-family:inherit;font-size:14.5px;font-weight:800;background:var(--charcoal);color:#FFF9EC;
+    border:0;border-radius:12px;padding:14px;cursor:pointer}
+
+  /* result */
+  .done{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;text-align:center}
+  .done .score{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1.1}
+  .done .score span{font-size:16px;color:var(--mute);font-weight:700;margin-left:3px}
+  .done p{margin:8px 0 0;font-size:13px;color:var(--sub);word-break:keep-all}
+  .wrongbox{margin:16px 0 0;text-align:left;background:#FFFCF5;border:1px dashed #E0CFA6;border-radius:12px;padding:12px 13px}
+  .wrongbox h3{margin:0 0 8px;font-size:12.5px;font-weight:800;color:#8E4030}
+  .wrongbox ul{list-style:none;margin:0;padding:0}
+  .wrongbox li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:.5px solid #F1E7D2;font-size:13px}
+  .wrongbox li:last-child{border-bottom:0}
+  .wrongbox li b{font-weight:800;min-width:0;word-break:break-word}
+  .wrongbox li span{color:var(--sub);font-size:12px;word-break:keep-all}
+  .wrongbox li button{margin-left:auto;flex:0 0 auto;border:1px solid #DCCFB6;background:#fff;border-radius:8px;padding:5px 8px;cursor:pointer}
+  .wrongbox li button svg{width:12px;height:12px;display:block;color:#8C734B}
+  .done .qbtn{margin-top:14px}
+
+  footer{margin-top:22px;text-align:center;font-size:11px;color:#9A8C74;line-height:1.8}
+  footer a{text-decoration:none;border-bottom:1px solid #D8C9AB}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#2B2620;color:#FFF9EC;font-size:12.5px;font-weight:600;
+    padding:10px 14px;border-radius:11px;opacity:0;pointer-events:none;transition:opacity .2s ease;z-index:40}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker"><i></i>MU:M ENGLISH, DAISY</div>
+    <h1>중학 필수 영단어 <em>1,200</em></h1>
+    <p class="lead">12개 주제로 나눠 원어민 발음과 함께 외우고, 틀린 문제만 다시 푸는 퀴즈</p>
+  </header>
+
+  <nav class="chipbar" aria-label="주제 선택">
+    <div class="chips" id="chips"></div>
+  </nav>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-listen" aria-selected="true">바로듣기</button>
+    <button role="tab" id="tab-quiz" aria-selected="false">퀴즈</button>
+  </div>
+
+  <section class="panel" id="panel-listen">
+    <div class="topichead">
+      <div>
+        <h2 id="tname">감정과 성격</h2>
+        <p id="tcount">82단어 · 미국식 원어민 발음</p>
+      </div>
+      <button class="playall" id="playall" type="button">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6c0-.5.55-.8.97-.55l7.2 4.9c.4.27.4.85 0 1.12l-7.2 4.9A.65.65 0 0 1 4.5 12.4V2.6Z"/></svg>
+        전체 듣기
+      </button>
+    </div>
+    <ul class="wlist" id="wlist"></ul>
+  </section>
+
+  <section class="panel" id="panel-quiz" hidden>
+    <div id="quizbody"></div>
+  </section>
+
+  <footer>
+    교육부 고시 제2022-33호 [별책 14] 영어과 교육과정 기본 어휘 중학교와 고등학교 공통 권장 1,200단어<br>
+    자료 <a href="./links.html">학습자료실</a> · @daisy_easy_english
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const TOPICS=[{"id":1,"name":"감정과 성격","count":82,"words":[["admire","ədˈmaɪər","동","존경하다, 감탄하다",[]],["amaze","əˈmeɪz","동","깜짝 놀라게 하다",[]],["amuse","əˈmjuːz","동","즐겁게 하다",[]],["anger","ˈæŋɡər","명","화, 분노",[]],["annoy","əˈnɔɪ","동","짜증나게 하다",[]],["anxious","ˈæŋkʃəs","형","걱정하는, 열망하는",[]],["appreciate","əˈpriːʃiˌeɪt","동","감사하다, 진가를 알다",[]],["attitude","ˈætɪˌtuːd","명","태도, 자세",[]],["awkward","ˈɔːkwərd","형","어색한, 서투른",[]],["bore","bɔːr","동","지루하게 하다",[]],["bother","ˈbɑːðər","동","귀찮게 하다",[]],["brilliant","ˈbrɪljənt","형","훌륭한, 빛나는",[]],["calm","kɑːm","형","차분한, 고요한",[]],["character","ˈkærɪktər","명","성격, 등장인물",[]],["charm","tʃɑːrm","명","매력",[]],["cheer","tʃɪr","동","응원하다, 환호하다",[]],["comfort","ˈkʌmfərt","명","위안, 안락",[]],["concern","kənˈsɜːrn","명","걱정, 관심",[]],["confuse","kənˈfjuːz","동","혼란스럽게 하다",[]],["cruel","ˈkruːəl","형","잔인한",[]],["curious","ˈkjʊriəs","형","궁금한, 호기심 많은",[]],["cute","kjuːt","형","귀여운",[]],["darling","ˈdɑːrlɪŋ","명","사랑하는 사람, 형 사랑스러운",[]],["delight","dɪˈlaɪt","명","기쁨, 동 기쁘게 하다",[]],["depress","dɪˈpres","동","우울하게 하다, 침체시키다",[]],["desire","dɪˈzaɪər","명","욕구, 동 바라다",[]],["desperate","ˈdespərɪt","형","절망적인, 필사적인",[]],["disappoint","ˌdɪsəˈpɔɪnt","동","실망시키다",[]],["disgust","dɪsˈɡʌst","명","혐오, 동 역겹게 하다",[]],["ease","iːz","명","편안함, 동 덜다",[]],["embarrass","ɪmˈberəs","동","창피하게 하다",[]],["emotion","ɪˈmoʊʃən","명","감정",[]],["excite","ɪkˈsaɪt","동","흥분시키다",[]],["excuse","ɪkˈskjuːz","명","변명, 동 용서하다",[]],["fancy","ˈfænsi","형","화려한, 동 좋아하다",[]],["fantastic","fænˈtæstɪk","형","환상적인, 굉장한",[]],["fascinate","ˈfæsəˌneɪt","동","매료시키다",[]],["fear","fɪr","명","두려움, 동 두려워하다",[]],["forgive","fərˈɡɪv","동","용서하다",[]],["fortunate","ˈfɔːrtʃənɪt","형","운이 좋은",[]],["fright","fraɪt","명","공포, 놀람",[]],["frustrate","ˈfrʌˌstreɪt","동","좌절시키다, 방해하다",[]],["gentle","ˈdʒentəl","형","부드러운, 온화한",[]],["gorgeous","ˈɡɔːrdʒəs","형","아름다운, 멋진",[]],["grace","ɡreɪs","명","우아함, 은혜",[]],["guilt","ɡɪlt","명","죄책감, 유죄",[]],["handsome","ˈhænsəm","형","잘생긴",[]],["hug","hʌɡ","동","껴안다, 명 포옹",[]],["humor","ˈhjuːmər","명","유머, 익살",["humour"]],["impress","ɪmˈpres","동","감명을 주다",[]],["interest","ˈɪntərɪst","명","흥미, 관심",[]],["joke","dʒoʊk","명","농담, 동 농담하다",[]],["joy","dʒɔɪ","명","기쁨, 즐거움",[]],["laugh","læf","동","웃다",[]],["manner","ˈmænər","명","방법, 태도, 예절",[]],["marvel","ˈmɑːrvəl","명","경이, 동 놀라다",[]],["mood","muːd","명","기분, 분위기",[]],["panic","ˈpænɪk","명","공포, 동 당황하다",[]],["pardon","ˈpɑːrdən","명","용서, 동 용서하다",[]],["pity","ˈpɪti","명","동정, 유감",[]],["polite","pəˈlaɪt","형","예의 바른, 공손한",[]],["prefer","prɪˈfɜːr","동","선호하다, 더 좋아하다",[]],["pride","praɪd","명","자부심, 자존심",[]],["proud","praʊd","형","자랑스러운, 자랑하는",[]],["relief","rɪˈliːf","명","안도, 구제",[]],["respect","rɪˈspekt","명","존경, 동 존경하다",[]],["rude","ruːd","형","무례한, 버릇없는",[]],["satisfy","ˈsætɪsˌfaɪ","동","만족시키다",[]],["scare","sker","동","겁주다, 무섭게 하다",[]],["scream","skriːm","동","비명을 지르다",[]],["serious","ˈsɪriəs","형","심각한, 진지한",[]],["shame","ʃeɪm","명","수치, 부끄러움",[]],["shock","ʃɑːk","명","충격, 동 충격을 주다",[]],["silly","ˈsɪli","형","어리석은, 바보 같은",[]],["smart","smɑːrt","형","똑똑한, 멋진",[]],["stress","stres","명","스트레스, 강조",[]],["surprise","sərˈpraɪz","명","놀라움, 동 놀라게 하다",[]],["tense","tens","형","긴장한, 명 시제",[]],["terrible","ˈterəbəl","형","끔찍한, 형편없는",[]],["upset","ʌpˈset","형","속상한, 동 화나게 하다",[]],["wise","waɪz","형","현명한",[]],["wonder","ˈwʌndər","동","궁금하다, 명 경이",[]]]},{"id":2,"name":"학교와 학습","count":49,"words":[["article","ˈɑːrtɪkəl","명","기사, 물품",[]],["average","ˈævərɪdʒ","명","평균, 평균의",[]],["billion","ˈbɪljən","수","10억",[]],["calculate","ˈkælkjəˌleɪt","동","계산하다",[]],["chart","tʃɑːrt","명","도표, 차트",[]],["count","kaʊnt","동","세다, 중요하다",[]],["degree","dɪˈɡriː","명","정도, 학위, 도",[]],["diary","ˈdaɪəri","명","일기",[]],["dictionary","ˈdɪkʃəˌneri","명","사전",[]],["dozen","ˈdʌzən","명","12개, 다스",[]],["educate","ˈedʒəˌkeɪt","동","교육하다",[]],["essay","ˈeseɪ","명","수필, 글",[]],["figure","ˈfɪɡjər","명","모습, 숫자, 동 생각하다",[]],["grade","ɡreɪd","명","학년, 등급",[]],["graph","ɡræf","명","그래프, 도표",[]],["half","hæf","명","반, 절반",[]],["instruct","ɪnˈstrʌkt","동","가르치다, 지시하다",[]],["junior","ˈdʒuːnjər","형","하급의, 후배의",[]],["knowledge","ˈnɑːlɪdʒ","명","지식",[]],["level","ˈlevəl","명","수준, 층",[]],["list","lɪst","명","목록, 동 나열하다",[]],["magazine","ˈmæɡəˌziːn","명","잡지",[]],["mark","mɑːrk","명","표시, 점수",[]],["maximum","ˈmæksəməm","명","최대, 형 최대의",[]],["measure","ˈmeʒər","동","측정하다, 명 조치",[]],["pair","per","명","한 쌍, 두 개",[]],["paragraph","ˈpærəˌɡræf","명","단락, 문단",[]],["per","pɜːr","전","~당, ~마다",[]],["poem","ˈpoʊəm","명","시",[]],["poet","ˈpoʊɪt","명","시인",[]],["practice","ˈpræktɪs","명","연습, 관행",["practise"]],["quarter","ˈkwɔːrtər","명","4분의 1, 15분",[]],["research","rɪˈsɜːrtʃ","명","연구, 조사",[]],["senior","ˈsiːnjər","형","연장의, 선배의",[]],["sentence","ˈsentəns","명","문장, 선고",[]],["session","ˈseʃən","명","회기, 수업 시간",[]],["single","ˈsɪŋɡəl","형","하나의, 독신의",[]],["spell","spel","동","철자를 쓰다",[]],["subject","ˈsʌbdʒɪkt","명","주제, 과목",[]],["sum","sʌm","명","합계, 금액",[]],["tale","teɪl","명","이야기, 동화",[]],["text","tekst","명","글, 문자",[]],["thousand","ˈθaʊzənd","수","천",[]],["title","ˈtaɪtəl","명","제목, 직함",[]],["topic","ˈtɑːpɪk","명","주제, 화제",[]],["total","ˈtoʊtəl","명","총계, 형 전체의",[]],["uniform","ˈjuːnəˌfɔːrm","명","교복, 제복",[]],["university","ˌjuːnɪˈvɜːrsəti","명","대학교",[]],["zero","ˈzɪroʊ","수","0, 영",[]]]},{"id":3,"name":"사회와 법, 문화","count":127,"words":[["accident","ˈæksɪdənt","명","사고",[]],["accuse","əˈkjuːz","동","고발하다, 비난하다",[]],["adopt","əˈdɑːpt","동","채택하다, 입양하다",[]],["affair","əˈfer","명","일, 사건",[]],["angel","ˈeɪndʒəl","명","천사",[]],["army","ˈɑːrmi","명","군대, 육군",[]],["arrest","əˈrest","동","체포하다",[]],["attack","əˈtæk","동","공격하다",[]],["audience","ˈɔːdiəns","명","관객, 청중",[]],["award","əˈwɔːrd","명","상, 수여하다",[]],["band","bænd","명","밴드, 악단",[]],["battle","ˈbætəl","명","전투, 싸움",[]],["bless","bles","동","축복하다",[]],["bomb","bɑːm","명","폭탄",[]],["bond","bɑːnd","명","유대, 채권",[]],["champion","ˈtʃæmpiən","명","챔피언, 우승자",[]],["cinema","ˈsɪnəmə","명","영화관, 영화",[]],["citizen","ˈsɪtɪzən","명","시민",[]],["civil","ˈsɪvəl","형","시민의, 민간의",[]],["code","koʊd","명","암호, 규칙",[]],["comedy","ˈkɑːmədi","명","코미디, 희극",[]],["command","kəˈmænd","명","명령, 동 명령하다",[]],["committee","kəˈmɪti","명","위원회",[]],["community","kəˈmjuːnəti","명","공동체, 지역사회",[]],["concert","ˈkɑːnsərt","명","음악회, 콘서트",[]],["conflict","ˈkɑːnflɪkt","명","갈등, 충돌",[]],["contest","ˈkɑːntest","명","대회, 경연",[]],["contribute","kənˈtrɪbjuːt","동","기여하다, 기부하다",[]],["cop","kɑːp","명","경찰관",[]],["council","ˈkaʊnsəl","명","의회, 위원회",[]],["county","ˈkaʊnti","명","군, 카운티",[]],["crash","kræʃ","동","충돌하다, 추락하다",[]],["crime","kraɪm","명","범죄",[]],["crisis","ˈkraɪsɪs","명","위기",[]],["crowd","kraʊd","명","군중, 무리",[]],["crown","kraʊn","명","왕관, 왕위",[]],["defense","dɪˈfens","명","방어, 수비",["defence"]],["discipline","ˈdɪsəplɪn","명","규율, 훈육",[]],["divorce","dɪˈvɔːrs","명","이혼, 동 이혼하다",[]],["donate","ˈdoʊneɪt","동","기부하다",[]],["drama","ˈdrɑːmə","명","드라마, 연극",[]],["duty","ˈdjuːti","명","의무, 임무",[]],["elect","ɪˈlekt","동","선출하다",[]],["empire","ˈempaɪər","명","제국",[]],["enemy","ˈenəmi","명","적, 적군",[]],["entertain","ˌentərˈteɪn","동","즐겁게 하다, 접대하다",[]],["event","ɪˈvent","명","사건, 행사",[]],["evil","ˈiːvəl","형","사악한, 명 악",[]],["fair","fer","형","공평한, 명 박람회",[]],["faith","feɪθ","명","믿음, 신앙",[]],["female","ˈfiːmeɪl","명","여성, 형 여성의",[]],["folk","foʊk","명","사람들, 형 민속의",[]],["foreign","ˈfɔːrən","형","외국의, 낯선",[]],["ghost","ɡoʊst","명","유령",[]],["gift","ɡɪft","명","선물, 재능",[]],["glory","ˈɡlɔːri","명","영광, 명예",[]],["golf","ɡɑːlf","명","골프",[]],["govern","ˈɡʌvərn","동","통치하다, 다스리다",[]],["guard","ɡɑːrd","명","경비원, 동 지키다",[]],["guest","ɡest","명","손님, 손님",[]],["gun","ɡʌn","명","총",[]],["heaven","ˈhevən","명","천국, 하늘",[]],["hell","hel","명","지옥",[]],["honor","ˈɑːnər","명","명예, 동 존경하다",["honour"]],["individual","ˌɪndəˈvɪdʒuəl","명","개인, 형 개인의",[]],["innocent","ˈɪnəsənt","형","결백한, 순진한",[]],["judge","dʒʌdʒ","명","판사, 동 판단하다",[]],["justice","ˈdʒʌstɪs","명","정의, 공정",[]],["law","lɔː","명","법, 법률",[]],["league","liːɡ","명","리그, 연맹",[]],["legal","ˈliːɡəl","형","합법적인, 법률의",[]],["license","ˈlaɪsəns","명","면허, 동 허가하다",["licence"]],["magic","ˈmædʒɪk","명","마술, 마법",[]],["male","meɪl","명","남성, 형 남성의",[]],["match","mætʃ","명","경기, 성냥",[]],["mate","meɪt","명","친구, 짝",[]],["military","ˈmɪləˌteri","형","군사의, 명 군대",[]],["moral","ˈmɔːrəl","형","도덕적인, 명 교훈",[]],["museum","mjuˈziːəm","명","박물관",[]],["native","ˈneɪtɪv","형","타고난, 원주민의",[]],["navy","ˈneɪvi","명","해군",[]],["neighbor","ˈneɪbər","명","이웃, 이웃 사람",["neighbour"]],["officer","ˈɔːfɪsər","명","장교, 경찰관",[]],["opera","ˈɑːprə","명","오페라",[]],["parade","pəˈreɪd","명","행렬, 퍼레이드",[]],["peace","piːs","명","평화",[]],["perform","pərˈfɔːrm","동","수행하다, 공연하다",[]],["person","ˈpɜːrsən","명","사람",[]],["picnic","ˈpɪkˌnɪk","명","소풍",[]],["policy","ˈpɑːləsi","명","정책, 방침",[]],["politics","ˈpɑːləˌtɪks","명","정치",[]],["pop","pɑːp","명","대중음악, 동 톡 튀다",[]],["popular","ˈpɑːpjələr","형","인기 있는, 대중적인",[]],["pray","preɪ","동","기도하다",[]],["prison","ˈprɪzən","명","감옥, 교도소",[]],["privacy","ˈpraɪvəsi","명","사생활, 개인 정보 보호",[]],["prize","praɪz","명","상, 상품",[]],["protest","prəˈtest","동","항의하다, 명 시위",[]],["pub","pʌb","명","술집, 펍",[]],["public","ˈpʌblɪk","형","공공의, 명 대중",[]],["punish","ˈpʌnɪʃ","동","벌하다, 처벌하다",[]],["register","ˈredʒɪstər","동","등록하다, 명 등록부",[]],["rob","rɑːb","동","강탈하다, 빼앗다",[]],["royal","ˈrɔɪəl","형","왕의, 왕실의",[]],["rule","ruːl","명","규칙, 통치",[]],["sex","seks","명","성(性), 성별",[]],["slave","sleɪv","명","노예",[]],["social","ˈsoʊʃəl","형","사회의, 사회적인",[]],["society","səˈsaɪəti","명","사회",[]],["soldier","ˈsoʊldʒər","명","군인",[]],["soul","soʊl","명","영혼, 마음",[]],["spy","spaɪ","명","스파이, 동 몰래 지켜보다",[]],["stage","steɪdʒ","명","무대, 단계",[]],["steal","stiːl","동","훔치다",[]],["studio","ˈstjuːdioʊ","명","스튜디오, 작업실",[]],["teenage","ˈtiːnˌeɪdʒ","형","10대의",[]],["theater","ˈθiːətər","명","극장",["theatre"]],["thief","θiːf","명","도둑",[]],["threat","θret","명","위협",[]],["tradition","trəˈdɪʃən","명","전통",[]],["tune","tuːn","명","곡조, 동 조율하다",[]],["twin","twɪn","명","쌍둥이",[]],["victim","ˈvɪktɪm","명","희생자, 피해자",[]],["violent","ˈvaɪələnt","형","폭력적인, 격렬한",[]],["volunteer","ˌvɑːlənˈtɪr","명","자원봉사자, 동 자원하다",[]],["vote","voʊt","동","투표하다",[]],["weapon","ˈwepən","명","무기",[]]]},{"id":4,"name":"경제와 직업","count":85,"words":[["account","əˈkaʊnt","명","계좌, 설명",[]],["advantage","ədˈvæntɪdʒ","명","이점, 장점",[]],["advertize","ˈædvərˌtaɪz","동","광고하다",["advertise"]],["afford","əˈfɔːrd","동","~할 여유가 있다",[]],["agent","ˈeɪdʒənt","명","대리인, 요원",[]],["amount","əˈmaʊnt","명","양, 금액",[]],["appoint","əˈpɔɪnt","동","임명하다",[]],["assign","əˈsaɪn","동","배정하다, 할당하다",[]],["benefit","ˈbenəfɪt","명","이익, 도움",[]],["bet","bet","동","내기하다, 돈을 걸다",[]],["boom","buːm","명","붐, 호황",[]],["boss","bɔːs","명","상사, 사장",[]],["brand","brænd","명","상표, 브랜드",[]],["budget","ˈbʌdʒɪt","명","예산",[]],["capital","ˈkæpɪtəl","명","수도, 자본",[]],["captain","ˈkæptən","명","선장, 주장",[]],["career","kəˈrɪr","명","경력, 직업",[]],["chairman","ˈtʃerman","명","의장, 회장",[]],["charge","tʃɑːrdʒ","명","요금, 동 청구하다",[]],["chief","tʃiːf","명","우두머리, 형 주요한",[]],["clerk","klɜːrk","명","점원, 사무원",[]],["client","ˈklaɪənt","명","고객, 의뢰인",[]],["coach","koʊtʃ","명","코치, 감독",[]],["coin","kɔɪn","명","동전",[]],["commerce","ˈkɑːmɜːrs","명","상업, 무역",[]],["consume","kənˈsuːm","동","소비하다, 먹다",[]],["contract","ˈkɑːntrækt","명","계약",[]],["credit","ˈkredɪt","명","신용, 공로",[]],["deal","diːl","동","다루다, 명 거래",[]],["debt","det","명","빚, 부채",[]],["deliver","dɪˈlɪvər","동","배달하다, 전하다",[]],["earn","ɜːrn","동","벌다, 얻다",[]],["economy","ɪˈkɑːnəmi","명","경제",[]],["employ","ɪmˈplɔɪ","동","고용하다",[]],["engineer","ˌendʒɪˈnɪr","명","기술자, 공학자",[]],["expense","ɪkˈspens","명","비용, 지출",[]],["expert","ˈekspɜːrt","명","전문가",[]],["factory","ˈfæktəri","명","공장",[]],["fee","fiː","명","요금, 수수료",[]],["fellow","ˈfeloʊ","명","동료, 녀석",[]],["finance","fəˈnæns","명","재정, 금융",[]],["firm","fɜːrm","형","확고한, 명 회사",[]],["fortune","ˈfɔːrtʃən","명","행운, 재산",[]],["fund","fʌnd","명","기금, 자금",[]],["gain","ɡeɪn","동","얻다, 명 이득",[]],["grant","ɡrænt","동","승인하다, 주다",[]],["guarantee","ˌɡerənˈtiː","동","보장하다",[]],["hire","haɪr","동","고용하다, 빌리다",[]],["income","ˈɪnˌkʌm","명","소득, 수입",[]],["industry","ˈɪndəstri","명","산업, 공업",[]],["insure","ɪnˈʃʊr","동","보험에 들다",[]],["invest","ɪnˈvest","동","투자하다",[]],["labor","ˈleɪbər","명","노동, 일",["labour"]],["lawyer","ˈlɔːjər","명","변호사",[]],["lend","lend","동","빌려주다",[]],["loan","loʊn","명","대출, 동 빌려주다",[]],["loss","lɔːs","명","손실, 상실",[]],["manage","ˈmænɪdʒ","동","관리하다, 해내다",[]],["manufacture","ˌmænjəˈfæktʃər","동","제조하다, 명 제조",[]],["master","ˈmæstər","명","주인, 달인",[]],["mill","mɪl","명","제분소, 공장",[]],["price","praɪs","명","가격, 값",[]],["produce","prəˈduːs","동","생산하다, 만들다",[]],["profession","prəˈfeʃən","명","직업, 전문직",[]],["profit","ˈprɑːfɪt","명","이익, 수익",[]],["promote","prəˈmoʊt","동","촉진하다, 승진시키다",[]],["property","ˈprɑːpərti","명","재산, 부동산",[]],["purchase","ˈpɜːrtʃɪs","동","구매하다, 명 구매",[]],["rate","reɪt","명","비율, 요금",[]],["rent","rent","명","월세, 동 임대하다",[]],["reserve","rɪˈzɜːrv","동","예약하다, 보존하다",[]],["retire","rɪˈtaɪər","동","은퇴하다, 물러나다",[]],["salary","ˈsæləri","명","급여, 월급",[]],["secretary","ˈsekrəˌteri","명","비서, 장관",[]],["skill","skɪl","명","기술, 솜씨",[]],["spend","spend","동","쓰다, (시간을) 보내다",[]],["sponsor","ˈspɑːnsər","명","후원자, 동 후원하다",[]],["stock","stɑːk","명","재고, 주식",[]],["supply","səˈplaɪ","동","공급하다, 명 공급",[]],["tax","tæks","명","세금",[]],["technique","tekˈniːk","명","기술, 방법",["technic"]],["trade","treɪd","명","무역, 동 교환하다",[]],["value","ˈvæljuː","명","가치, 동 소중히 여기다",[]],["wage","weɪdʒ","명","임금, 급료",[]],["worth","wɜːrθ","형","~의 가치가 있는",[]]]},{"id":5,"name":"자연과 환경, 과학","count":85,"words":[["alive","əˈlaɪv","형","살아 있는",[]],["ant","ænt","명","개미",[]],["atmosphere","ˈætməsfɪr","명","분위기, 대기",[]],["bang","bæŋ","명","쾅 하는 소리",[]],["bark","bɑːrk","동","짖다, 나무 껍질",[]],["bay","beɪ","명","만(바다)",[]],["bean","biːn","명","콩",[]],["bloom","bluːm","동","꽃피다",[]],["blow","bloʊ","동","불다",[]],["branch","bræntʃ","명","가지, 지점",[]],["bubble","ˈbʌbəl","명","거품",[]],["bug","bʌɡ","명","벌레, 오류",[]],["bush","bʊʃ","명","덤불, 관목",[]],["cell","sel","명","세포, 감방",[]],["cliff","klɪf","명","절벽",[]],["climate","ˈklaɪmɪt","명","기후",[]],["coal","koʊl","명","석탄",[]],["coast","koʊst","명","해안",[]],["desert","ˈdezərt","명","사막",[]],["dirt","dɜːrt","명","흙, 먼지",[]],["dolphin","ˈdɑːlfɪn","명","돌고래",[]],["dust","dʌst","명","먼지",[]],["electric","ɪˈlektrɪk","형","전기의, 전기로 움직이는",[]],["element","ˈeləmənt","명","요소, 원소",[]],["experiment","ɪkˈsperɪmənt","명","실험",[]],["flame","fleɪm","명","불꽃",[]],["flash","flæʃ","동","번쩍이다, 명 섬광",[]],["flood","flʌd","명","홍수, 동 범람하다",[]],["flow","floʊ","동","흐르다, 명 흐름",[]],["fog","fɑːɡ","명","안개",[]],["force","fɔːrs","명","힘, 동 강요하다",[]],["freeze","friːz","동","얼다, 얼리다",[]],["frog","frɑːɡ","명","개구리",[]],["giraffe","dʒəˈræf","명","기린",[]],["island","ˈaɪlənd","명","섬",[]],["laboratory","ˈlæbrəˌtɔːri","명","실험실",["lab"]],["lamb","læm","명","새끼 양, 양고기",[]],["leaf","liːf","명","잎, 잎사귀",[]],["log","lɔːɡ","명","통나무, 기록",[]],["loud","laʊd","형","시끄러운, 큰",[]],["melt","melt","동","녹다, 녹이다",[]],["mud","mʌd","명","진흙",[]],["mushroom","ˈmʌʃruːm","명","버섯",[]],["nest","nest","명","둥지, 보금자리",[]],["noise","nɔɪz","명","소음, 소리",[]],["nut","nʌt","명","견과, 나사",[]],["oak","oʊk","명","참나무",[]],["ocean","ˈoʊʃən","명","대양, 바다",[]],["pet","pet","명","애완동물",[]],["pine","paɪn","명","소나무",[]],["planet","ˈplænɪt","명","행성",[]],["plant","plænt","명","식물, 동 심다",[]],["poison","ˈpɔɪzən","명","독",[]],["pollute","pəˈluːt","동","오염시키다",[]],["rainbow","ˈreɪnˌboʊ","명","무지개",[]],["rat","ræt","명","쥐",[]],["reflect","rɪˈflekt","동","반사하다, 반영하다",[]],["resource","ˈriːsɔːrs","명","자원, 수단",[]],["root","ruːt","명","뿌리, 근원",[]],["seal","siːl","명","봉인, 바다표범",[]],["seed","siːd","명","씨앗",[]],["shade","ʃeɪd","명","그늘, 색조",[]],["shadow","ˈʃædoʊ","명","그림자",[]],["sheep","ʃiːp","명","양",[]],["shine","ʃaɪn","동","빛나다, 비추다",[]],["shore","ʃɔːr","명","해안, 물가",[]],["smoke","smoʊk","명","연기, 동 담배 피우다",[]],["snake","sneɪk","명","뱀",[]],["soil","sɔɪl","명","흙, 토양",[]],["species","ˈspiːʃiːz","명","종, 종류",[]],["steam","stiːm","명","증기, 김",[]],["storm","stɔːrm","명","폭풍",[]],["stream","striːm","명","시내, 개울",[]],["surface","ˈsɜːrfɪs","명","표면",[]],["survive","sərˈvaɪv","동","살아남다",[]],["technology","tekˈnɑːlədʒi","명","기술, 과학 기술",[]],["temperature","ˈtemprətʃər","명","온도, 체온",[]],["theory","ˈθiːəri","명","이론",[]],["tide","taɪd","명","조수, 조류",[]],["valley","ˈvæli","명","계곡",[]],["wave","weɪv","명","파도, 동 흔들다",[]],["weigh","weɪ","동","무게를 재다, ~의 무게가 나가다",[]],["whale","weɪl","명","고래",[]],["wild","waɪld","형","야생의, 거친",[]],["zebra","ˈziːbrə","명","얼룩말",[]]]},{"id":6,"name":"몸과 건강, 생활","count":100,"words":[["alcohol","ˈælkəˌhɔːl","명","술, 알코올",[]],["ambulance","ˈæmbjələns","명","구급차",[]],["asleep","əˈsliːp","형","잠든",[]],["awake","əˈweɪk","형","깨어 있는",[]],["bacon","ˈbeɪkən","명","베이컨",[]],["balance","ˈbæləns","명","균형",[]],["beer","bɪr","명","맥주",[]],["bitter","ˈbɪtər","형","쓴, 괴로운",[]],["blind","blaɪnd","형","눈먼, 맹인의",[]],["blonde","blɑːnd","형","금발의",[]],["boil","bɔɪl","동","끓다, 끓이다",[]],["boot","buːt","명","장화, 부츠",[]],["brain","breɪn","명","뇌, 두뇌",[]],["breast","brest","명","가슴",[]],["breath","breθ","명","숨, 호흡",[]],["breathe","briːð","동","숨 쉬다",[]],["cape","keɪp","명","망토, 곶",[]],["cheek","tʃiːk","명","뺨",[]],["chest","tʃest","명","가슴, 상자",[]],["chew","tʃuː","동","씹다",[]],["chop","tʃɑːp","동","자르다, 썰다",[]],["cigarette","ˌsɪɡəˈret","명","담배",[]],["cough","kɔːf","동","기침하다",[]],["crisp","krɪsp","형","바삭바삭한",[]],["cure","kjʊr","동","치료하다, 명 치료법",[]],["damage","ˈdæmɪdʒ","명","손해, 동 손상시키다",[]],["dentist","ˈdentɪst","명","치과 의사",[]],["diet","ˈdaɪət","명","식단, 다이어트",[]],["domestic","dəˈmestɪk","형","국내의, 가정의",[]],["drug","drʌɡ","명","약, 마약",[]],["exhaust","ɪɡˈzɔːst","동","지치게 하다, 배기가스",[]],["faint","feɪnt","형","희미한, 동 기절하다",[]],["fashion","ˈfæʃən","명","유행, 패션",[]],["feed","fiːd","동","먹이를 주다, 먹다",[]],["fever","ˈfiːvər","명","열, 열병",[]],["fit","fɪt","형","맞는, 동 (몸에) 맞다",[]],["fry","fraɪ","동","튀기다, 볶다",[]],["glove","ɡlʌv","명","장갑",[]],["grocery","ˈɡroʊsəri","명","식료품점, 식료품",[]],["harm","hɑːrm","명","해, 손해",[]],["health","helθ","명","건강",[]],["height","haɪt","명","높이, 키",[]],["honey","ˈhʌni","명","꿀, 여보",[]],["hunger","ˈhʌŋɡər","명","배고픔, 갈망",[]],["hurt","hɜːrt","동","다치게 하다, 아프다",[]],["ill","ɪl","형","아픈, 나쁜",[]],["injure","ˈɪndʒər","동","다치게 하다, 해치다",[]],["jaw","dʒɔː","명","턱",[]],["jeans","dʒiːnz","명","청바지",[]],["knee","niː","명","무릎",[]],["lemon","ˈlemən","명","레몬",[]],["meal","miːl","명","식사, 끼니",[]],["medical","ˈmedɪkəl","형","의학의, 의료의",[]],["medicine","ˈmedɪsɪn","명","약, 의학",[]],["melon","ˈmelən","명","멜론",[]],["mental","ˈmentəl","형","정신의, 마음의",[]],["menu","ˈmenjuː","명","메뉴, 차림표",[]],["muscle","ˈmʌsəl","명","근육",[]],["nerve","nɜːrv","명","신경, 용기",[]],["pain","peɪn","명","고통, 통증",[]],["patient","ˈpeɪʃənt","명","환자, 형 참을성 있는",[]],["pear","per","명","배(과일)",[]],["pepper","ˈpepər","명","후추, 고추",[]],["physical","ˈfɪzɪkəl","형","신체의, 물리적인",[]],["pie","paɪ","명","파이",[]],["pork","pɔːrk","명","돼지고기",[]],["pregnant","ˈpreɡnənt","형","임신한",[]],["purple","ˈpɜːrpəl","형","자주색의, 명 자주색",[]],["recipe","ˈresəpi","명","요리법, 조리법",[]],["recover","rɪˈkʌvər","동","회복하다, 되찾다",[]],["relax","rɪˈlæks","동","긴장을 풀다, 쉬다",[]],["rest","rest","명","휴식, 나머지",[]],["rice","raɪs","명","쌀, 밥",[]],["sauce","sɔːs","명","소스, 양념",[]],["scarf","skɑːrf","명","목도리, 스카프",[]],["serve","sɜːrv","동","섬기다, 제공하다",[]],["sew","soʊ","동","바느질하다",[]],["shave","ʃeɪv","동","면도하다",[]],["shoulder","ˈʃoʊldər","명","어깨",[]],["shower","ˈʃaʊər","명","소나기, 샤워",[]],["snack","snæk","명","간식",[]],["sore","sɔːr","형","아픈, 쓰라린",[]],["sour","ˈsaʊər","형","신, 시큼한",[]],["stomach","ˈstʌmək","명","위, 배",[]],["strawberry","ˈstrɔːˌberi","명","딸기",[]],["suffer","ˈsʌfər","동","겪다, 고통받다",[]],["suit","suːt","명","정장, 동 어울리다",[]],["supper","ˈsʌpər","명","저녁 식사",[]],["sweater","ˈswetər","명","스웨터",[]],["sweet","swiːt","형","달콤한, 귀여운",[]],["tea","tiː","명","차",[]],["tear","tɪr","명","눈물, 동 찢다",[]],["throat","θroʊt","명","목구멍, 목",[]],["toast","toʊst","명","건배, 동 굽다",[]],["toe","toʊ","명","발가락",[]],["tongue","tʌŋ","명","혀, 언어",[]],["towel","ˈtaʊəl","명","수건",[]],["treat","triːt","동","대하다, 치료하다",[]],["weak","wiːk","형","약한",[]],["wound","wuːnd","명","상처, 부상",[]]]},{"id":7,"name":"시간과 변화","count":50,"words":[["adapt","əˈdæpt","동","적응하다, 맞추다",[]],["advance","ədˈvæns","동","나아가다, 발전하다",[]],["affect","əˈfekt","동","영향을 주다",[]],["alter","ˈɔːltər","동","바꾸다, 고치다",[]],["annual","ˈænjuəl","형","매년의, 연례의",[]],["appear","əˈpɪr","동","나타나다, ~처럼 보이다",[]],["calendar","ˈkæləndər","명","달력",[]],["century","ˈsentʃəri","명","100년, 세기",[]],["constant","ˈkɑːnstənt","형","끊임없는, 일정한",[]],["continue","kənˈtɪnjuː","동","계속하다",[]],["current","ˈkɜːrənt","형","현재의, 명 흐름",[]],["dawn","dɔːn","명","새벽, 동 날이 새다",[]],["delay","dɪˈleɪ","동","미루다, 지연시키다",[]],["develop","dɪˈveləp","동","발전시키다, 개발하다",[]],["ever","ˈevər","부","지금까지, 언젠가",[]],["expand","ɪkˈspænd","동","확장하다, 늘리다",[]],["extend","ɪkˈstend","동","연장하다, 늘리다",[]],["final","ˈfaɪnəl","형","마지막의, 최종의",[]],["forever","fərˈevər","부","영원히",[]],["immediate","ɪˈmiːdiət","형","즉각적인, 직접적인",[]],["improve","ɪmˈpruːv","동","개선하다, 향상되다",[]],["increase","ɪnˈkriːs","동","증가하다, 명 증가",[]],["instant","ˈɪnstənt","형","즉각의, 명 순간",[]],["minute","ˈmɪnɪt","명","분, 잠깐",[]],["modern","ˈmɑːdərn","형","현대의, 근대의",[]],["moment","ˈmoʊmənt","명","순간, 잠깐",[]],["noon","nuːn","명","정오, 낮 12시",[]],["nowadays","ˈnaʊəˌdeɪz","부","요즘에는",[]],["occasion","əˈkeɪʒən","명","경우, 때",[]],["occur","əˈkɜːr","동","일어나다, 발생하다",[]],["once","wʌns","부","한 번, 일찍이",[]],["past","pæst","명","과거, 형 지난",[]],["pause","pɔːz","동","잠시 멈추다, 명 중지",[]],["period","ˈpɪriəd","명","기간, 시대",[]],["previous","ˈpriːviəs","형","이전의, 앞의",[]],["proceed","proʊˈsiːd","동","나아가다, 계속하다",[]],["progress","ˈprɑːɡres","명","진보, 발전",[]],["rapid","ˈræpɪd","형","빠른, 급격한",[]],["recent","ˈriːsənt","형","최근의",[]],["reduce","rɪˈduːs","동","줄이다, 감소시키다",[]],["remain","rɪˈmeɪn","동","남다, 계속 ~이다",[]],["rise","raɪz","동","오르다, 증가하다",[]],["schedule","ˈskedʒuːl","명","일정, 동 계획하다",[]],["shift","ʃɪft","동","바꾸다, 명 교대",[]],["soon","suːn","부","곧, 머지않아",[]],["sudden","ˈsʌdən","형","갑작스러운",[]],["term","tɜːrm","명","기간, 용어",[]],["then","ðen","부","그때, 그러면",[]],["vary","ˈveri","동","다양해지다, 바꾸다",[]],["yet","jet","부","아직, 아직까지",[]]]},{"id":8,"name":"이동과 장소","count":69,"words":[["access","ˈækses","명","접근, 이용",[]],["adventure","ədˈventʃər","명","모험",[]],["airline","ˈerlaɪn","명","항공사",[]],["airport","ˈerpɔːrt","명","공항",[]],["apart","əˈpɑːrt","부","떨어져서, 따로",[]],["approach","əˈproʊtʃ","동","다가가다, 접근",[]],["aside","əˈsaɪd","부","한쪽으로, 옆에",[]],["beneath","bɪˈniːθ","전","~아래에",[]],["beyond","bɪˈɑːnd","전","~너머에",[]],["castle","ˈkæsəl","명","성, 성곽",[]],["cottage","ˈkɑːtɪdʒ","명","오두막집, 별장",[]],["countryside","ˈkʌntriˌsaɪd","명","시골, 전원",[]],["cycle","ˈsaɪkəl","명","순환, 자전거",[]],["distance","ˈdɪstəns","명","거리",[]],["district","ˈdɪstrɪkt","명","지역, 구역",[]],["dive","daɪv","동","잠수하다, 다이빙하다",[]],["escape","ɪˈskeɪp","동","탈출하다, 벗어나다",[]],["exit","ˈeɡzɪt","명","출구, 동 나가다",[]],["flight","flaɪt","명","비행, 항공편",[]],["float","floʊt","동","뜨다, 떠가다",[]],["follow","ˈfɑːloʊ","동","따라가다, 따르다",[]],["forth","fɔːrθ","부","앞으로, 밖으로",[]],["forward","ˈfɔːrwərd","부","앞으로, 형 앞쪽의",[]],["garage","ɡəˈrɑːʒ","명","차고, 정비소",[]],["guide","ɡaɪd","명","안내자, 동 안내하다",[]],["hall","hɔːl","명","홀, 복도",[]],["helicopter","ˈhelɪˌkɑːptər","명","헬리콥터",[]],["highway","ˈhaɪˌweɪ","명","고속도로",[]],["hotel","hoʊˈtel","명","호텔",[]],["journey","ˈdʒɜːrni","명","여행, 여정",[]],["lane","leɪn","명","차선, 좁은 길",[]],["leap","liːp","동","뛰어오르다, 도약하다",[]],["leave","liːv","동","떠나다, 남기다",[]],["livingroom","ˈlɪvɪŋˌruːm","명","거실",[]],["local","ˈloʊkəl","형","지역의, 현지의",[]],["locate","ˈloʊˌkeɪt","동","위치를 찾다, 두다",[]],["mount","maʊnt","동","오르다, 올리다",[]],["nowhere","ˈnoʊˌwer","부","어디에도 ~없다",[]],["palace","ˈpælɪs","명","궁전",[]],["path","pæθ","명","길, 경로",[]],["plane","pleɪn","명","비행기, 평면",[]],["port","pɔːrt","명","항구",[]],["rail","reɪl","명","철도, 난간",[]],["reach","riːtʃ","동","도착하다, 손을 뻗다",[]],["region","ˈriːdʒən","명","지역, 지방",[]],["ride","raɪd","동","타다, 명 타기",[]],["rocket","ˈrɑːkɪt","명","로켓",[]],["route","ruːt","명","노선, 경로",[]],["rush","rʌʃ","동","서두르다, 돌진하다",[]],["sail","seɪl","동","항해하다, 명 돛",[]],["site","saɪt","명","현장, 사이트",[]],["situate","ˈsɪtʃuˌeɪt","동","위치시키다",[]],["spot","spɑːt","명","장소, 점",[]],["station","ˈsteɪʃən","명","역, 정류장",[]],["step","step","명","걸음, 단계",[]],["through","θruː","전","~을 통해",[]],["tour","tʊr","명","여행, 관광",[]],["toward","tɔːrd","전","~쪽으로",["towards"]],["tower","ˈtaʊər","명","탑, 동 우뚝 솟다",[]],["traffic","ˈtræfɪk","명","교통, 차량",[]],["transfer","trænsˈfɜːr","동","옮기다, 환승하다",[]],["transport","trænsˈpɔːrt","동","수송하다, 운반하다",[]],["upon","əˈpɑːn","전","~위에",[]],["upper","ˈʌpər","형","위쪽의, 상류의",[]],["van","væn","명","밴, 소형 트럭",[]],["vehicle","ˈviːɪkəl","명","탈것, 차량",[]],["villa","ˈvɪlə","명","별장, 빌라",[]],["village","ˈvɪlɪdʒ","명","마을",[]],["within","wɪˈðɪn","전","~안에, ~이내에",[]]]},{"id":9,"name":"생각과 소통","count":153,"words":[["accent","ˈæksənt","명","억양, 강세",[]],["accept","əkˈsept","동","받아들이다, 수락하다",[]],["achieve","əˈtʃiːv","동","성취하다, 달성하다",[]],["admit","ədˈmɪt","동","인정하다, 허락하다",[]],["advice","ədˈvaɪs","명","충고, 조언",[]],["advise","ədˈvaɪz","동","충고하다",[]],["aid","eɪd","명","도움, 원조",[]],["aim","eɪm","명","목표, 겨누다",[]],["allow","əˈlaʊ","동","허락하다",[]],["aloud","əˈlaʊd","부","소리 내어",[]],["analysis","əˈnæləsɪs","명","분석",[]],["announce","əˈnaʊns","동","발표하다, 알리다",[]],["appeal","əˈpiːl","동","호소하다, 매력",[]],["apply","əˈplaɪ","동","신청하다, 적용하다",[]],["argue","ˈɑːrɡjuː","동","주장하다, 다투다",[]],["assess","əˈses","동","평가하다",[]],["associate","əˈsoʊʃiˌeɪt","동","연관 짓다, 동료",[]],["assume","əˈsuːm","동","가정하다, 떠맡다",[]],["attempt","əˈtempt","동","시도하다",[]],["attend","əˈtend","동","참석하다, 다니다",[]],["attention","əˈtenʃən","명","주의, 관심",[]],["attract","əˈtrækt","동","끌다, 매혹하다",[]],["aware","əˈwer","형","알고 있는, 인식하는",[]],["beg","beɡ","동","구걸하다, 간청하다",[]],["belief","bɪˈliːf","명","믿음, 신념",[]],["blame","bleɪm","동","비난하다, 탓하다",[]],["challenge","ˈtʃælɪndʒ","명","도전",[]],["chat","tʃæt","동","수다 떨다, 담소하다",[]],["choice","tʃɔɪs","명","선택",[]],["claim","kleɪm","동","주장하다, 청구하다",[]],["clue","kluː","명","단서, 실마리",[]],["comment","ˈkɑːment","명","논평, 동 언급하다",[]],["communicate","kəˈmjuːnɪˌkeɪt","동","의사소통하다, 전달하다",[]],["compare","kəmˈper","동","비교하다",[]],["complain","kəmˈpleɪn","동","불평하다",[]],["concentrate","ˈkɑːnsənˌtreɪt","동","집중하다",[]],["concept","ˈkɑːnsept","명","개념",[]],["confirm","kənˈfɜːrm","동","확인하다",[]],["conscious","ˈkɑːnʃəs","형","의식하는, 의식이 있는",[]],["consider","kənˈsɪdər","동","고려하다, 여기다",[]],["contact","ˈkɑːntækt","명","연락, 접촉",[]],["context","ˈkɑːntekst","명","문맥, 맥락",[]],["converse","kənˈvɜːrs","동","대화하다",[]],["convince","kənˈvɪns","동","납득시키다, 확신시키다",[]],["cope","koʊp","동","대처하다, 극복하다",[]],["debate","dɪˈbeɪt","명","토론, 동 토론하다",[]],["define","dɪˈfaɪn","동","정의하다, 규정하다",[]],["demand","dɪˈmænd","명","요구, 동 요구하다",[]],["demonstrate","ˈdemənˌstreɪt","동","증명하다, 시연하다",[]],["deny","dɪˈnaɪ","동","부인하다, 거부하다",[]],["describe","dɪˈskraɪb","동","묘사하다, 설명하다",[]],["deserve","dɪˈzɜːrv","동","~할 자격이 있다",[]],["detect","dɪˈtekt","동","발견하다, 감지하다",[]],["determine","dɪˈtɜːrmɪn","동","결정하다, 알아내다",[]],["doubt","daʊt","명","의심, 동 의심하다",[]],["effort","ˈefərt","명","노력",[]],["emphasize","ˈemfəˌsaɪz","동","강조하다",[]],["engage","ɪnˈɡeɪdʒ","동","참여하다, 약속하다",[]],["estimate","ˈestəˌmeɪt","동","추정하다, 어림잡다",[]],["evidence","ˈevɪdəns","명","증거",[]],["examine","ɪɡˈzæmɪn","동","조사하다, 검사하다",[]],["expect","ɪkˈspekt","동","기대하다, 예상하다",[]],["explain","ɪkˈspleɪn","동","설명하다",[]],["express","ɪkˈspres","동","표현하다, 형 급행의",[]],["fault","fɔːlt","명","잘못, 결점",[]],["favor","ˈfeɪvər","명","호의, 동 부탁하다",["favour"]],["frankly","ˈfræŋkli","부","솔직히, 노골적으로",[]],["gesture","ˈdʒestʃər","명","몸짓, 제스처",[]],["glance","ɡlæns","동","흘깃 보다",[]],["greet","ɡriːt","동","인사하다, 맞이하다",[]],["hear","hɪr","동","듣다",[]],["hesitate","ˈhezəˌteɪt","동","망설이다",[]],["hint","hɪnt","명","암시, 힌트",[]],["ignore","ɪɡˈnɔːr","동","무시하다",[]],["illustrate","ˈɪləˌstreɪt","동","설명하다, 삽화를 넣다",[]],["imagine","ɪˈmædʒɪn","동","상상하다",[]],["indicate","ˈɪndɪˌkeɪt","동","가리키다, 나타내다",[]],["inform","ɪnˈfɔːrm","동","알리다, 통지하다",[]],["insist","ɪnˈsɪst","동","주장하다, 고집하다",[]],["inspect","ɪnˈspekt","동","점검하다, 조사하다",[]],["intend","ɪnˈtend","동","의도하다, 작정하다",[]],["intent","ɪnˈtent","명","의도, 형 열심인",[]],["interrupt","ˌɪntəˈrʌpt","동","방해하다, 중단시키다",[]],["investigate","ɪnˈvestəˌɡeɪt","동","조사하다, 수사하다",[]],["language","ˈlæŋɡwɪdʒ","명","언어",[]],["mean","miːn","동","의미하다, 형 비열한",[]],["mention","ˈmenʃən","동","언급하다",[]],["message","ˈmesɪdʒ","명","메시지, 전언",[]],["method","ˈmeθəd","명","방법",[]],["mission","ˈmɪʃən","명","임무, 사명",[]],["notice","ˈnoʊtɪs","명","주의, 동 알아차리다",[]],["observe","əbˈzɜːrv","동","관찰하다, 준수하다",[]],["offer","ˈɔːfər","동","제공하다, 제안하다",[]],["opinion","əˈpɪnjən","명","의견",[]],["oppose","əˈpoʊz","동","반대하다",[]],["pitch","pɪtʃ","명","음높이, 동 던지다",[]],["post","poʊst","명","우편, 게시물",[]],["pretend","prɪˈtend","동","~인 척하다",[]],["promise","ˈprɑːmɪs","명","약속, 동 약속하다",[]],["pronounce","prəˈnaʊns","동","발음하다",[]],["propose","prəˈpoʊz","동","제안하다, 청혼하다",[]],["prove","pruːv","동","증명하다",[]],["provide","prəˈvaɪd","동","제공하다, 공급하다",[]],["purpose","ˈpɜːrpəs","명","목적",[]],["quote","kwoʊt","동","인용하다",[]],["react","riˈækt","동","반응하다",[]],["reason","ˈriːzən","명","이유, 동 추론하다",[]],["recognize","ˈrekəɡˌnaɪz","동","알아보다, 인정하다",[]],["recommend","ˌrekəˈmend","동","추천하다, 권하다",[]],["record","ˈrekərd","명","기록, 음반",[]],["refer","rɪˈfɜːr","동","언급하다, 참조하다",[]],["refuse","rɪˈfjuːz","동","거절하다",[]],["regard","rɪˈɡɑːrd","동","여기다, 간주하다",[]],["relate","rɪˈleɪt","동","관련되다, 관련짓다",[]],["remark","rɪˈmɑːrk","명","발언, 동 말하다",[]],["remind","rɪˈmaɪnd","동","상기시키다",[]],["reply","rɪˈplaɪ","동","대답하다, 응답하다",[]],["report","rɪˈpɔːrt","명","보고서, 동 보고하다",[]],["represent","ˌreprɪˈzent","동","대표하다, 나타내다",[]],["request","rɪˈkwest","명","요청, 동 요청하다",[]],["require","rɪˈkwaɪər","동","요구하다, 필요로 하다",[]],["resist","rɪˈzɪst","동","저항하다, 참다",[]],["respond","rɪˈspɑːnd","동","응답하다, 반응하다",[]],["role","roʊl","명","역할",[]],["scene","siːn","명","장면, 현장",[]],["search","sɜːrtʃ","동","찾다, 검색하다",[]],["seek","siːk","동","찾다, 추구하다",[]],["seem","siːm","동","~인 것 같다",[]],["select","sɪˈlekt","동","고르다, 선택하다",[]],["sense","sens","명","감각, 의미",[]],["shout","ʃaʊt","동","외치다, 소리치다",[]],["sight","saɪt","명","시야, 광경",[]],["solve","sɑːlv","동","해결하다, 풀다",[]],["speech","spiːtʃ","명","연설, 말",[]],["stare","ster","동","빤히 쳐다보다",[]],["strategy","ˈstrætədʒi","명","전략, 전술",[]],["succeed","səkˈsiːd","동","성공하다",[]],["success","səkˈses","명","성공",[]],["suggest","səɡˈdʒest","동","제안하다, 암시하다",[]],["support","səˈpɔːrt","동","지지하다, 부양하다",[]],["suppose","səˈpoʊz","동","~라고 생각하다",[]],["survey","ˈsɜːrveɪ","명","설문 조사, 조사",[]],["suspect","səˈspekt","동","의심하다, 혐의를 두다",[]],["target","ˈtɑːrɡɪt","명","목표, 대상",[]],["tone","toʊn","명","어조, 색조",[]],["trace","treɪs","명","흔적, 동 추적하다",[]],["trick","trɪk","명","속임수, 동 속이다",[]],["trust","trʌst","동","믿다, 명 신뢰",[]],["view","vjuː","명","전망, 견해",[]],["vision","ˈvɪʒən","명","시력, 비전",[]],["warn","wɔːrn","동","경고하다",[]],["whisper","ˈwɪspər","동","속삭이다",[]],["yell","jel","동","소리치다, 고함치다",[]]]},{"id":10,"name":"행동과 동작","count":99,"words":[["arrange","əˈreɪndʒ","동","준비하다, 정리하다",[]],["assist","əˈsɪst","동","돕다, 지원하다",[]],["attach","əˈtætʃ","동","붙이다, 첨부하다",[]],["avoid","əˈvɔɪd","동","피하다",[]],["beat","biːt","동","때리다, 이기다",[]],["bend","bend","동","구부리다",[]],["bind","baɪnd","동","묶다",[]],["bite","baɪt","동","물다",[]],["block","blɑːk","동","막다, 차단하다",[]],["bounce","baʊns","동","튀다, 튀기다",[]],["bow","baʊ","동","절하다, 활",[]],["bump","bʌmp","동","부딪다, 혹",[]],["burst","bɜːrst","동","터지다, 갑자기 ~하다",[]],["bury","ˈberi","동","묻다, 장사 지내다",[]],["cast","kæst","동","던지다, 배역을 정하다",[]],["chase","tʃeɪs","동","쫓다, 추적하다",[]],["click","klɪk","동","딸깍 소리를 내다, 누르다",[]],["combine","kəmˈbaɪn","동","결합하다, 겸하다",[]],["connect","kəˈnekt","동","연결하다",[]],["crawl","krɔːl","동","기다, 기어가다",[]],["create","kriˈeɪt","동","창조하다, 만들다",[]],["curl","kɜːrl","동","말다, 곱슬곱슬해지다",[]],["decorate","ˈdekəˌreɪt","동","장식하다",[]],["destroy","dɪˈstrɔɪ","동","파괴하다",[]],["dig","dɪɡ","동","파다",[]],["display","dɪˈspleɪ","동","전시하다, 보여 주다",[]],["disturb","dɪˈstɜːrb","동","방해하다",[]],["divide","dɪˈvaɪd","동","나누다, 분배하다",[]],["drag","dræɡ","동","끌다, 끌고 가다",[]],["dump","dʌmp","동","버리다, 내려놓다",[]],["edit","ˈedɪt","동","편집하다",[]],["establish","ɪˈstæblɪʃ","동","설립하다, 확립하다",[]],["exchange","ɪksˈtʃeɪndʒ","동","교환하다",[]],["expose","ɪkˈspoʊz","동","드러내다, 노출하다",[]],["fold","foʊld","동","접다, 개다",[]],["found","faʊnd","동","설립하다, 세우다",[]],["gather","ˈɡæðər","동","모으다, 모이다",[]],["grab","ɡræb","동","붙잡다, 움켜쥐다",[]],["hide","haɪd","동","숨기다, 숨다",[]],["invent","ɪnˈvent","동","발명하다",[]],["knock","nɑːk","동","두드리다, 노크하다",[]],["lay","leɪ","동","놓다, 눕히다",[]],["lead","liːd","동","이끌다, 인도하다",[]],["lean","liːn","동","기대다, 형 마른",[]],["lift","lɪft","동","들어 올리다, 명 승강기",[]],["link","lɪŋk","명","연결, 동 연결하다",[]],["maintain","meɪnˈteɪn","동","유지하다, 관리하다",[]],["mix","mɪks","동","섞다, 혼합하다",[]],["motion","ˈmoʊʃən","명","동작, 움직임",[]],["operate","ˈɑːpəˌreɪt","동","작동하다, 운영하다",[]],["pack","pæk","동","싸다, 명 짐",[]],["pour","pɔːr","동","붓다, 따르다",[]],["prepare","prɪˈper","동","준비하다",[]],["press","pres","동","누르다, 명 신문",[]],["prevent","prɪˈvent","동","막다, 예방하다",[]],["protect","prəˈtekt","동","보호하다",[]],["pull","pʊl","동","당기다, 끌다",[]],["punch","pʌntʃ","동","주먹으로 때리다",[]],["quit","kwɪt","동","그만두다, 중단하다",[]],["raise","reɪz","동","들어 올리다, 기르다",[]],["receive","rɪˈsiːv","동","받다, 받아들이다",[]],["release","rɪˈliːs","동","석방하다, 발표하다",[]],["remove","rɪˈmuːv","동","제거하다, 없애다",[]],["repair","rɪˈper","동","수리하다, 고치다",[]],["repeat","rɪˈpiːt","동","반복하다",[]],["replace","rɪˈpleɪs","동","대체하다, 바꾸다",[]],["roll","roʊl","동","굴리다, 말다",[]],["rub","rʌb","동","문지르다, 비비다",[]],["ruin","ˈruːɪn","동","망치다, 명 폐허",[]],["scratch","skrætʃ","동","긁다, 할퀴다",[]],["separate","ˈsepəˌreɪt","동","분리하다, 형 별개의",[]],["settle","ˈsetəl","동","해결하다, 정착하다",[]],["shake","ʃeɪk","동","흔들다, 떨다",[]],["share","ʃer","동","나누다, 공유하다",[]],["shoot","ʃuːt","동","쏘다, 촬영하다",[]],["shut","ʃʌt","동","닫다",[]],["slide","slaɪd","동","미끄러지다, 명 미끄럼틀",[]],["slip","slɪp","동","미끄러지다, 빠지다",[]],["smash","smæʃ","동","박살내다, 부수다",[]],["snap","snæp","동","딱 부러뜨리다, 찰칵 찍다",[]],["spin","spɪn","동","돌다, 회전시키다",[]],["spoil","spɔɪl","동","망치다, 응석받이로 키우다",[]],["spray","spreɪ","동","뿌리다, 명 분무기",[]],["spread","spred","동","펴다, 퍼뜨리다",[]],["stir","stɜːr","동","젓다, 휘젓다",[]],["stretch","stretʃ","동","늘이다, 뻗다",[]],["strike","straɪk","동","때리다, 파업하다",[]],["struggle","ˈstrʌɡəl","동","애쓰다, 투쟁하다",[]],["surround","səˈraʊnd","동","둘러싸다",[]],["swallow","ˈswɑːloʊ","동","삼키다, 명 제비",[]],["sweep","swiːp","동","쓸다",[]],["swing","swɪŋ","동","흔들리다, 명 그네",[]],["tap","tæp","동","톡톡 두드리다, 명 수도꼭지",[]],["throw","θroʊ","동","던지다",[]],["tie","taɪ","동","묶다, 명 넥타이",[]],["twist","twɪst","동","비틀다, 꼬다",[]],["unite","juˈnaɪt","동","하나가 되다, 결합하다",[]],["wipe","waɪp","동","닦다, 훔치다",[]],["wrap","ræp","동","싸다, 감싸다",[]]]},{"id":11,"name":"사물과 재료와 성질","count":139,"words":[["alarm","əˈlɑːrm","명","경보, 놀람",[]],["automatic","ˌɔːtəˈmætɪk","형","자동의",[]],["balloon","bəˈluːn","명","풍선",[]],["bar","bɑːr","명","막대기, 술집",[]],["bare","ber","형","벌거벗은, 맨-",[]],["battery","ˈbætəri","명","건전지, 배터리",[]],["bench","bentʃ","명","벤치",[]],["bin","bɪn","명","쓰레기통, 통",[]],["blank","blæŋk","형","빈, 공백의",[]],["blanket","ˈblæŋkɪt","명","담요",[]],["bowl","boʊl","명","그릇, 사발",[]],["brake","breɪk","명","브레이크",[]],["brick","brɪk","명","벽돌",[]],["broad","brɔːd","형","넓은",[]],["bunch","bʌntʃ","명","다발, 송이",[]],["cable","ˈkeɪbəl","명","케이블, 전선",[]],["cage","keɪdʒ","명","새장, 우리",[]],["carpet","ˈkɑːrpɪt","명","카펫, 양탄자",[]],["cart","kɑːrt","명","수레, 카트",[]],["catalogue","ˈkætəˌlɔːɡ","명","목록, 카탈로그",["catalog"]],["ceiling","ˈsiːlɪŋ","명","천장",[]],["chain","tʃeɪn","명","사슬, 연쇄",[]],["channel","ˈtʃænəl","명","채널, 수로",[]],["chip","tʃɪp","명","조각, 칩",[]],["clip","klɪp","명","클립, 동 자르다",[]],["copy","ˈkɑːpi","명","사본, 동 복사하다",[]],["cotton","ˈkɑːtən","명","면, 목화",[]],["crack","kræk","명","균열, 동 금이 가다",[]],["deck","dek","명","갑판, 카드 한 벌",[]],["disc","dɪsk","명","원반, 디스크",[]],["dish","dɪʃ","명","접시, 요리",[]],["document","ˈdɑːkjəmənt","명","서류, 문서",[]],["edge","edʒ","명","가장자리, 날",[]],["empty","ˈempti","형","빈, 동 비우다",[]],["engine","ˈendʒɪn","명","엔진, 기관",[]],["enormous","ɪˈnɔːrməs","형","거대한, 막대한",[]],["envelope","ˈenvəˌloʊp","명","봉투",[]],["fence","fens","명","울타리, 담",[]],["flag","flæɡ","명","깃발",[]],["flat","flæt","형","평평한, 명 아파트",[]],["frame","freɪm","명","액자, 틀",[]],["function","ˈfʌŋkʃən","명","기능, 작용",[]],["fur","fɜːr","명","털, 모피",[]],["furniture","ˈfɜːrnɪtʃər","명","가구",[]],["gate","ɡeɪt","명","문, 대문",[]],["gear","ɡɪr","명","장비, 기어",[]],["giant","ˈdʒaɪənt","명","거인, 형 거대한",[]],["glue","ɡluː","명","접착제, 동 붙이다",[]],["grand","ɡrænd","형","웅장한, 큰",[]],["handle","ˈhændəl","명","손잡이, 동 다루다",[]],["hole","hoʊl","명","구멍",[]],["huge","hjuːdʒ","형","거대한, 엄청난",[]],["instrument","ˈɪnstrəmənt","명","악기, 도구",[]],["iron","ˈaɪərn","명","철, 다리미",[]],["item","ˈaɪtəm","명","항목, 물건",[]],["label","ˈleɪbəl","명","라벨, 꼬리표",[]],["lamp","læmp","명","램프, 전등",[]],["lawn","lɔːn","명","잔디밭",[]],["lid","lɪd","명","뚜껑",[]],["load","loʊd","명","짐, 동 싣다",[]],["lock","lɑːk","명","자물쇠, 동 잠그다",[]],["loose","luːs","형","느슨한, 헐거운",[]],["machine","məˈʃiːn","명","기계",[]],["mask","mæsk","명","마스크, 가면",[]],["metal","ˈmetəl","명","금속",[]],["microwave","ˈmaɪkrəˌweɪv","명","전자레인지",[]],["mirror","ˈmɪrər","명","거울",[]],["monitor","ˈmɑːnɪtər","명","화면, 동 감시하다",[]],["motor","ˈmoʊtər","명","모터, 발동기",[]],["nail","neɪl","명","손톱, 못",[]],["narrow","ˈneroʊ","형","좁은",[]],["net","net","명","그물",[]],["object","ˈɑːbdʒɪkt","명","물체, 동 반대하다",[]],["order","ˈɔːrdər","명","순서, 주문",[]],["oven","ˈʌvən","명","오븐",[]],["pan","pæn","명","냄비, 프라이팬",[]],["pattern","ˈpætərn","명","무늬, 양식",[]],["photograph","ˈfoʊtəˌɡræf","명","사진",["photo"]],["piece","piːs","명","조각, 한 개",[]],["pile","paɪl","명","더미, 동 쌓다",[]],["pin","pɪn","명","핀, 동 고정하다",[]],["pipe","paɪp","명","파이프, 관",[]],["plate","pleɪt","명","접시, 판",[]],["pocket","ˈpɑːkɪt","명","주머니",[]],["pole","poʊl","명","막대기, 극",[]],["pool","puːl","명","수영장, 웅덩이",[]],["pot","pɑːt","명","냄비, 화분",[]],["powder","ˈpaʊdər","명","가루, 분말",[]],["pump","pʌmp","명","펌프, 동 펌프로 퍼 올리다",[]],["pure","pjʊr","형","순수한, 깨끗한",[]],["puzzle","ˈpʌzəl","명","퍼즐, 동 당혹하게 하다",[]],["roof","ruːf","명","지붕",[]],["rope","roʊp","명","밧줄",[]],["rough","rʌf","형","거친, 대략의",[]],["round","raʊnd","형","둥근, 전 둘레에",[]],["row","roʊ","명","줄, 열",[]],["screen","skriːn","명","화면, 스크린",[]],["seat","siːt","명","좌석, 자리",[]],["shape","ʃeɪp","명","모양, 형태",[]],["sharp","ʃɑːrp","형","날카로운, 뾰족한",[]],["sheet","ʃiːt","명","시트, 종이 한 장",[]],["shelf","ʃelf","명","선반",[]],["shell","ʃel","명","껍데기, 조개",[]],["shelter","ˈʃeltər","명","대피소, 동 보호하다",[]],["sign","saɪn","명","표지판, 동 서명하다",[]],["silver","ˈsɪlvər","명","은, 형 은색의",[]],["sink","sɪŋk","동","가라앉다, 명 싱크대",[]],["smooth","smuːð","형","매끄러운, 부드러운",[]],["solid","ˈsɑːlɪd","형","단단한, 고체의",[]],["square","skwer","명","정사각형, 광장",[]],["stairs","sterz","명","계단",[]],["stamp","stæmp","명","우표, 도장",[]],["steel","stiːl","명","강철",[]],["stick","stɪk","명","막대기, 동 붙이다",[]],["straight","streɪt","형","똑바른, 부 곧장",[]],["string","strɪŋ","명","끈, 줄",[]],["structure","ˈstrʌktʃər","명","구조, 건물",[]],["stuff","stʌf","명","물건, 재료",[]],["switch","swɪtʃ","명","스위치, 동 바꾸다",[]],["tank","tæŋk","명","탱크, 물탱크",[]],["thick","θɪk","형","두꺼운, 짙은",[]],["thin","θɪn","형","얇은, 마른",[]],["tight","taɪt","형","단단한, 꽉 끼는",[]],["tin","tɪn","명","주석, 깡통",[]],["tiny","ˈtaɪni","형","아주 작은",[]],["tip","tɪp","명","끝, 요령",[]],["toilet","ˈtɔɪlɪt","명","변기, 화장실",[]],["tool","tuːl","명","도구",[]],["trap","træp","명","덫, 동 가두다",[]],["tray","treɪ","명","쟁반",[]],["triangle","ˈtraɪˌæŋɡəl","명","삼각형",[]],["trunk","trʌŋk","명","나무 줄기, 트렁크",[]],["volume","ˈvɑːljuːm","명","부피, 음량",[]],["wheel","wiːl","명","바퀴",[]],["whistle","ˈwɪsəl","명","호루라기, 동 휘파람 불다",[]],["wide","waɪd","형","넓은",[]],["wing","wɪŋ","명","날개",[]],["wire","ˈwaɪər","명","철사, 전선",[]],["wool","wʊl","명","양모, 털실",[]]]},{"id":12,"name":"추상 개념과 연결어","count":162,"words":[["able","ˈeɪbəl","형","~할 수 있는, 유능한",[]],["absolute","ˈæbsəˌluːt","형","절대적인, 완전한",[]],["although","ɔːlˈðoʊ","접","비록 ~이지만",[]],["altogether","ˌɔːltəˈɡeðər","부","전부, 완전히",[]],["among","əˈmʌŋ","전","~사이에",[]],["appropriate","əˈproʊpriət","형","적절한, 알맞은",[]],["background","ˈbækˌɡraʊnd","명","배경",[]],["basis","ˈbeɪsɪs","명","기초, 근거",[]],["belong","bɪˈlɔːŋ","동","속하다",[]],["bit","bɪt","명","조금, 작은 조각",[]],["brief","briːf","형","짧은, 간단한",[]],["capable","ˈkeɪpəbəl","형","~할 수 있는, 유능한",[]],["category","ˈkætəˌɡɔːri","명","범주, 부류",[]],["cause","kɔːz","명","원인, 동 일으키다",[]],["characteristic","ˌkærɪktəˈrɪstɪk","명","특징, 형 특징적인",[]],["circumstance","ˈsɜːrkəmˌstæns","명","상황, 환경",[]],["common","ˈkɑːmən","형","흔한, 공통의",[]],["complete","kəmˈpliːt","형","완전한, 동 완성하다",[]],["complex","kəmˈpleks","형","복잡한",[]],["complicate","ˈkɑːmplɪˌkeɪt","동","복잡하게 하다",[]],["contain","kənˈteɪn","동","포함하다, 담다",[]],["content","ˈkɑːntent","명","내용, 목차",[]],["correct","kəˈrekt","형","올바른, 동 고치다",[]],["dare","der","동","감히 ~하다",[]],["definite","ˈdefənɪt","형","확실한, 명확한",[]],["depend","dɪˈpend","동","의존하다, ~에 달려 있다",[]],["despite","dɪˈspaɪt","전","~에도 불구하고",[]],["detail","ˈdiːteɪl","명","세부 사항",[]],["direct","dəˈrekt","형","직접적인, 동 지휘하다",[]],["due","djuː","형","~하기로 되어 있는, ~때문에",[]],["each","iːtʃ","형","각각의, 대명 각자",[]],["effect","ɪˈfekt","명","영향, 결과",[]],["either","ˈiːðər","부","역시, 대명 둘 중 하나",[]],["else","els","부","그 밖에, 다른",[]],["entire","ɪnˈtaɪər","형","전체의, 완전한",[]],["equal","ˈiːkwəl","형","동등한, 같은",[]],["especial","ɪˈspeʃəl","형","특별한, 각별한",[]],["even","ˈiːvən","부","~조차, 형 평평한",[]],["exact","ɪɡˈzækt","형","정확한",[]],["except","ɪkˈsept","전","~을 제외하고",[]],["exist","ɪɡˈzɪst","동","존재하다",[]],["experience","ɪkˈspɪriəns","명","경험, 동 경험하다",[]],["extra","ˈekstrə","형","추가의, 여분의",[]],["extreme","ɪkˈstriːm","형","극도의, 극단적인",[]],["factor","ˈfæktər","명","요인, 요소",[]],["familiar","fəˈmɪliər","형","익숙한, 친숙한",[]],["feature","ˈfiːtʃər","명","특징, 동 특징 짓다",[]],["few","fjuː","형","적은, 소수의",[]],["general","ˈdʒenərəl","형","일반적인, 명 장군",[]],["happen","ˈhæpən","동","일어나다, 발생하다",[]],["identity","aɪˈdentəti","명","정체성, 신원",[]],["include","ɪnˈkluːd","동","포함하다",[]],["indeed","ɪnˈdiːd","부","정말로, 실로",[]],["influence","ˈɪnfluəns","명","영향, 동 영향을 주다",[]],["instance","ˈɪnstəns","명","예, 사례",[]],["instead","ɪnˈsted","부","대신에",[]],["intense","ɪnˈtens","형","강렬한, 격렬한",[]],["internal","ɪnˈtɜːrnəl","형","내부의, 내적인",[]],["involve","ɪnˈvɑːlv","동","포함하다, 관련시키다",[]],["lack","læk","동","부족하다, 명 부족",[]],["let","let","동","~하게 하다, 빌려주다",[]],["limit","ˈlɪmɪt","명","한계, 동 제한하다",[]],["lose","luːz","동","잃다, 지다",[]],["lot","lɑːt","명","많음, 다수",[]],["main","meɪn","형","주요한, 주된",[]],["major","ˈmeɪdʒər","형","주요한, 전공의",[]],["mass","mæs","명","덩어리, 대중",[]],["matter","ˈmætər","명","문제, 물질",[]],["maybe","ˈmeɪbi","부","아마도",[]],["mess","mes","명","엉망, 어수선함",[]],["minor","ˈmaɪnər","형","사소한, 소수의",[]],["moreover","mɔːrˈoʊvər","부","게다가, 더욱이",[]],["mystery","ˈmɪstəri","명","신비, 수수께끼",[]],["neat","niːt","형","깔끔한, 단정한",[]],["necessary","ˈnesəˌseri","형","필요한",[]],["neither","ˈnaɪðər","부","~도 아니다, 대명 둘 다 아닌",[]],["none","nʌn","대명","아무도 ~없다",[]],["nor","nɔːr","접","~도 아니다",[]],["obvious","ˈɑːbviəs","형","분명한, 명백한",[]],["odd","ɑːd","형","이상한, 홀수의",[]],["ordinary","ˈɔːrdəˌneri","형","평범한, 보통의",[]],["other","ˈʌðər","형","다른, 대명 다른 것",[]],["otherwise","ˈʌðərˌwaɪz","부","그렇지 않으면, 그 밖에는",[]],["ought","ɔːt","조","~해야 한다",[]],["overall","ˈoʊvərˌɔːl","형","전체적인, 부 전반적으로",[]],["own","oʊn","형","자신의, 동 소유하다",[]],["particular","pərˈtɪkjələr","형","특정한, 특별한",[]],["perfect","ˈpɜːrfɪkt","형","완벽한",[]],["perhaps","pərˈhæps","부","아마도",[]],["plain","pleɪn","형","평범한, 명 평원",[]],["plenty","ˈplenti","명","풍부, 많음",[]],["plus","plʌs","전","~을 더한, 부 게다가",[]],["possess","pəˈzes","동","소유하다",[]],["possible","ˈpɑːsəbəl","형","가능한",[]],["potential","pəˈtenʃəl","명","잠재력, 형 잠재적인",[]],["practical","ˈpræktɪkəl","형","실용적인, 실제의",[]],["presence","ˈprezəns","명","존재, 참석",[]],["prime","praɪm","형","주요한, 으뜸의",[]],["principle","ˈprɪnsəpəl","명","원리, 원칙",[]],["private","ˈpraɪvɪt","형","개인의, 사적인",[]],["probable","ˈprɑːbəbəl","형","있을 것 같은, 유력한",[]],["process","ˈprɑːses","명","과정, 절차",[]],["proper","ˈprɑːpər","형","적절한, 올바른",[]],["quality","ˈkwɑːləti","명","품질, 질",[]],["quite","kwaɪt","부","꽤, 아주",[]],["range","reɪndʒ","명","범위, 동 ~에 이르다",[]],["rare","rer","형","드문, 희귀한",[]],["rather","ˈræðər","부","오히려, 꽤",[]],["real","ˈriːəl","형","실제의, 진짜의",[]],["regular","ˈreɡjələr","형","규칙적인, 정기적인",[]],["rely","rɪˈlaɪ","동","의지하다, 의존하다",[]],["responsible","rɪˈspɑːnsəbəl","형","책임이 있는",[]],["result","rɪˈzʌlt","명","결과, 동 결과가 되다",[]],["risk","rɪsk","명","위험, 동 위험을 무릅쓰다",[]],["sample","ˈsæmpəl","명","견본, 표본",[]],["scale","skeɪl","명","규모, 저울",[]],["secret","ˈsiːkrɪt","명","비밀, 형 비밀의",[]],["section","ˈsekʃən","명","부분, 구역",[]],["secure","sɪˈkjʊr","형","안전한, 동 확보하다",[]],["self","self","명","자기 자신",[]],["series","ˈsɪriːz","명","연속, 시리즈",[]],["several","ˈsevərəl","형","몇몇의, 여러",[]],["shall","ʃæl","조","~할 것이다",[]],["similar","ˈsɪmələr","형","비슷한, 유사한",[]],["simple","ˈsɪmpəl","형","간단한, 단순한",[]],["since","sɪns","전","~이래로, 접 ~때문에",[]],["slight","slaɪt","형","약간의, 조금의",[]],["somewhat","ˈsʌmˌwʌt","부","다소, 어느 정도",[]],["sort","sɔːrt","명","종류, 동 분류하다",[]],["source","sɔːrs","명","근원, 출처",[]],["spare","sper","형","여분의, 동 할애하다",[]],["specific","spəˈsɪfɪk","형","구체적인, 특정한",[]],["spirit","ˈspɪrɪt","명","정신, 기분",[]],["stable","ˈsteɪbəl","형","안정된, 안정적인",[]],["standard","ˈstændərd","명","기준, 형 표준의",[]],["state","steɪt","명","상태, 주, 동 진술하다",[]],["steady","ˈstedi","형","꾸준한, 안정된",[]],["still","stɪl","부","아직, 여전히",[]],["strange","streɪndʒ","형","이상한, 낯선",[]],["such","sʌtʃ","형","그러한, 그런",[]],["super","ˈsuːpər","형","굉장한, 아주 좋은",[]],["system","ˈsɪstəm","명","체계, 제도",[]],["tend","tend","동","~하는 경향이 있다",[]],["therefore","ˈðerˌfɔːr","부","그러므로, 따라서",[]],["though","ðoʊ","접","비록 ~이지만, 부 그래도",[]],["thus","ðʌs","부","따라서, 이리하여",[]],["till","tɪl","전","~까지",[]],["tough","tʌf","형","힘든, 질긴",[]],["trouble","ˈtrʌbəl","명","문제, 곤란",[]],["truth","truːθ","명","진실, 진리",[]],["unit","ˈjuːnɪt","명","단위, 부대",[]],["unless","ənˈles","접","~하지 않으면",[]],["until","ənˈtɪl","전","~까지",[]],["various","ˈveriəs","형","다양한",[]],["version","ˈvɜːrʒən","명","판, 버전",[]],["waste","weɪst","동","낭비하다, 명 쓰레기",[]],["whether","ˈweðər","접","~인지 아닌지",[]],["which","wɪtʃ","대명","어느 것, ~하는 것",[]],["while","waɪl","접","~하는 동안, 반면에",[]],["whole","hoʊl","형","전체의, 명 전체",[]],["without","wɪˈðaʊt","전","~없이",[]],["would","wʊd","조","~할 것이다, ~하곤 했다",[]]]}];
+const AU={"L":0.25,"G":0.28,"F":["audio/ms_01.mp3","audio/ms_02.mp3","audio/ms_03.mp3","audio/ms_04.mp3","audio/ms_05.mp3","audio/ms_06.mp3","audio/ms_07.mp3","audio/ms_08.mp3","audio/ms_09.mp3","audio/ms_10.mp3","audio/ms_11.mp3","audio/ms_12.mp3"],"D":[[661,621,636,488,529,700,818,671,519,412,460,654,420,681,461,439,595,657,753,469,732,498,573,594,697,665,664,799,703,489,700,684,662,769,636,947,745,438,639,718,571,720,556,671,562,425,577,401,512,721,648,473,477,525,483,545,458,569,520,433,610,586,480,472,596,694,460,849,555,604,778,491,538,536,585,680,867,551,604,639,596,540],[586,585,527,791,507,478,558,590,793,541,705,520,536,485,532,464,695,537,656,489,467,728,492,722,561,447,794,357,464,512,740,512,715,609,766,660,595,514,742,484,460,563,571,506,592,470,766,854,571],[727,660,563,582,550,480,562,620,698,510,438,472,538,427,427,677,654,748,531,404,566,549,548,722,658,729,727,755,392,601,561,573,494,731,478,517,707,730,673,566,531,444,582,657,540,802,558,458,497,415,602,489,541,449,433,549,476,485,419,492,413,461,377,408,783,684,565,711,432,398,519,713,638,451,575,458,781,477,649,575,515,477,657,516,510,453,647,579,626,670,857,376,629,445,548,688,623,734,364,592,555,699,381,506,446,625,593,604,819,630,518,534,688,552,762,723,515,440,500,734,458,466,583,649,766,459,532],[610,841,893,575,572,575,638,605,681,470,430,507,461,578,584,589,513,568,587,490,503,566,523,470,607,646,749,522,415,498,605,349,781,689,686,787,653,691,411,574,725,440,655,464,438,504,701,487,596,714,626,659,490,508,456,491,555,608,1000,629,410,581,644,760,599,563,636,652,486,457,592,704,681,869,518,558,709,574,753,566,659,466,576,574,388],[642,437,763,433,460,384,424,493,482,545,419,392,451,492,511,619,436,462,571,453,608,480,736,674,839,562,605,529,568,508,575,611,533,608,519,826,481,469,487,493,487,420,653,534,616,487,374,546,506,493,569,496,593,558,571,507,706,734,480,506,483,500,572,411,524,512,540,578,592,843,569,596,600,762,721,889,697,442,497,483,464,408,441,465,546],[639,791,556,515,491,655,394,414,489,471,466,450,465,529,463,387,359,470,536,468,393,767,479,484,443,639,665,535,794,480,743,493,622,452,518,490,514,504,650,458,434,454,442,504,460,363,495,422,599,408,523,438,608,664,529,544,540,566,460,489,601,447,515,624,431,523,630,503,651,646,701,507,561,596,613,498,529,504,584,514,613,510,558,668,722,583,558,552,567,532,413,452,478,463,454,454,445,489,440,426],[570,683,635,506,555,539,652,708,687,721,505,470,505,568,441,691,677,553,615,712,665,692,643,511,545,599,466,813,702,523,512,530,578,543,732,593,754,502,609,625,568,609,637,495,515,520,434,419,455,480],[732,698,600,657,620,614,594,546,541,572,604,853,591,712,658,512,566,603,590,552,580,513,568,644,447,386,837,489,600,497,478,385,473,680,528,668,485,598,577,505,521,512,442,484,570,491,607,485,485,531,550,778,586,709,525,449,450,465,487,619,688,818,577,442,449,533,448,641,578],[653,632,646,581,643,682,388,387,528,585,936,624,571,618,558,693,827,556,582,574,768,675,534,432,538,475,676,520,551,497,483,594,881,611,660,861,673,652,694,654,724,776,692,679,363,537,639,596,815,511,600,558,655,679,473,544,868,713,708,696,697,703,737,792,544,529,667,615,581,526,392,750,434,595,797,709,710,689,698,699,642,663,638,912,749,435,603,705,515,580,641,599,481,667,609,540,474,604,607,666,673,504,570,631,443,623,585,879,691,493,593,730,577,558,636,594,667,667,773,735,683,663,688,449,528,555,525,508,669,593,507,550,558,595,601,775,715,860,811,717,749,590,764,643,448,540,488,553,422,536,458,577,419],[614,659,700,546,445,409,449,456,496,528,394,365,489,446,533,501,526,594,554,464,589,445,672,642,353,671,579,572,487,357,450,819,809,761,489,460,487,438,410,621,494,463,464,466,456,504,703,528,621,603,468,459,601,539,612,687,410,520,487,519,632,607,616,619,626,725,449,391,500,736,661,530,526,494,525,527,618,508,638,569,554,599,590,566,525,684,636,650,622,685,487,534,433,425,462,504,584,436,430],[550,794,568,390,421,605,478,377,475,668,390,463,462,478,484,474,572,615,493,723,606,487,497,403,433,486,444,499,450,477,460,770,469,526,532,736,596,564,550,596,517,658,411,715,477,403,512,446,485,517,413,576,740,483,465,486,431,512,426,467,469,527,620,527,456,782,489,614,483,456,530,512,609,443,459,472,542,771,453,470,428,416,503,579,420,443,467,479,406,431,513,498,409,492,434,442,589,515,453,496,518,520,472,613,540,604,533,552,549,596,736,523,552,574,613,573,755,651,608,456,426,367,507,417,485,391,601,456,439,480,697,500,600,389,520,462,432,491,429],[435,711,541,770,547,806,654,650,605,413,509,606,768,502,1051,1036,500,634,755,805,655,681,560,441,654,590,688,610,581,441,446,635,475,462,705,542,711,495,681,616,697,961,576,679,621,724,564,482,559,526,756,664,576,808,697,695,731,675,656,477,506,528,563,489,443,557,507,478,485,515,518,632,612,472,846,516,465,458,697,405,713,407,773,395,614,437,788,644,653,521,563,503,661,651,744,700,686,456,651,584,608,717,539,617,519,518,459,487,434,643,562,870,591,492,595,547,650,705,685,573,680,588,490,664,557,582,602,637,555,613,554,825,634,592,656,606,552,520,715,544,590,663,423,641,407,450,453,527,478,498,546,611,627,703,572,497,473,469,453,413,600,387]]};
+
+(function(){
+  'use strict';
+  var TOPIC = 1, QUIZ = null, LIST_STOP = null;
+
+  /* ---------- audio sprite ---------- */
+  var cache = {}, els = {}, token = 0, curEl = null, timer = null, tu = null;
+  function startsOf(si){
+    if (cache[si]) return cache[si];
+    var d = AU.D[si], t = AU.L, arr = new Array(d.length), i;
+    for (i = 0; i < d.length; i++){ arr[i] = t; t += d[i] / 1000 + AU.G; }
+    cache[si] = arr; return arr;
+  }
+  function key(w){ return String(w == null ? '' : w).trim().toLowerCase(); }
+  var INDEX = {};
+  TOPICS.forEach(function(tp, si){
+    tp.words.forEach(function(x, pos){ INDEX[key(x[0])] = [si, pos]; });
+  });
+  function spriteEl(si){
+    if (els[si]) return els[si];
+    var a = new Audio();
+    a.preload = 'metadata';
+    a.setAttribute('playsinline', '');
+    a.setAttribute('webkit-playsinline', '');
+    a.src = AU.F[si];
+    els[si] = a; return a;
+  }
+  function release(){
+    if (timer){ clearTimeout(timer); timer = null; }
+    if (tu && curEl){ try{ curEl.removeEventListener('timeupdate', tu); }catch(e){} }
+    tu = null;
+  }
+  function stop(){
+    token++; release();
+    if (curEl){ try{ curEl.pause(); }catch(e){} }
+    curEl = null;
+  }
+  function play(word, rate, opts){
+    opts = opts || {};
+    var h = INDEX[key(word)];
+    if (!h) return false;
+    var si = h[0], pos = h[1];
+    var st = startsOf(si)[pos], dur = AU.D[si][pos] / 1000;
+    var a = spriteEl(si), my = ++token;
+    release();
+    if (curEl && curEl !== a){ try{ curEl.pause(); }catch(e){} }
+    curEl = a;
+    var from = Math.max(0, st - 0.08), to = st + dur + 0.06, done = false;
+    function clean(){ if (timer){ clearTimeout(timer); timer = null; }
+      if (tu){ try{ a.removeEventListener('timeupdate', tu); }catch(e){} tu = null; } }
+    function finish(){ if (done || my !== token) return; done = true; clean(); try{ a.pause(); }catch(e){}
+      if (opts.onDone) opts.onDone(); }
+    function fail(why){ if (done || my !== token) return; done = true; clean();
+      if (opts.onError) opts.onError(why); }
+    function run(){
+      if (done || my !== token) return;
+      try{ if (Math.abs(a.currentTime - from) > 0.1) a.currentTime = from; }catch(e){}
+      try{ a.preservesPitch = true; a.webkitPreservesPitch = true; }catch(e){}
+      a.playbackRate = rate || 1;
+      var p;
+      try{ p = a.play(); }catch(e){ fail('play'); return; }
+      if (p && typeof p.catch === 'function') p.catch(function(e){ fail('reject'); });
+      timer = setTimeout(finish, (to - from) / (rate || 1) * 1000 + 200);
+      tu = function(){ if (done || my !== token) return; if (a.ended || a.currentTime >= to) finish(); };
+      try{ a.addEventListener('timeupdate', tu); }catch(e){}
+    }
+    if (a.readyState >= 1){ run(); return true; }
+    var wasMuted = a.muted; a.muted = true;
+    var pr;
+    try{ pr = a.play(); }catch(e){ a.muted = wasMuted; fail('unlock'); return false; }
+    function ready(){ try{ a.pause(); }catch(e){} a.muted = wasMuted; if (my !== token) return; run(); }
+    if (pr && typeof pr.then === 'function') pr.then(ready, function(){ a.muted = wasMuted; fail('unlock-reject'); });
+    else ready();
+    return true;
+  }
+  function playSeq(words, onStep, onEnd){
+    var i = 0, alive = true, my = ++seqToken;
+    stop();
+    function step(){
+      if (!alive || my !== seqToken) return;
+      if (i >= words.length){ if (onEnd) onEnd(); return; }
+      var w = words[i++];
+      if (onStep) onStep(w, i - 1);
+      if (!play(w, 1, { onDone: step, onError: step })) step();
+    }
+    step();
+    return function(){ alive = false; };
+  }
+  var seqToken = 0;
+
+  /* ---------- helpers ---------- */
+  function $(s){ return document.querySelector(s); }
+  function el(tag, cls, html){ var e = document.createElement(tag); if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html; return e; }
+  function toast(msg){
+    var t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 1600);
+  }
+  var SPK = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M8.6 2.2c0-.6.66-.95 1.16-.62l3.5 2.3c.4.26.4.84 0 1.1l-3.5 2.3c-.5.33-1.16-.02-1.16-.62V2.2Z"/><path d="M4.4 5.2h1.4v5.6H4.4a1 1 0 0 1-1-1V6.2a1 1 0 0 1 1-1Z"/><path d="M13.4 6.1a3.1 3.1 0 0 1 0 3.8" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>';
+  var PLAY = '<svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.5 2.6c0-.5.55-.8.97-.55l7.2 4.9c.4.27.4.85 0 1.12l-7.2 4.9A.65.65 0 0 1 4.5 12.4V2.6Z"/></svg>';
+
+  function topicOf(id){ for (var i = 0; i < TOPICS.length; i++) if (TOPICS[i].id === id) return TOPICS[i]; return TOPICS[0]; }
+
+  /* ---------- topic chips ---------- */
+  function renderChips(){
+    var box = $('#chips');
+    box.innerHTML = '';
+    TOPICS.forEach(function(tp){
+      var b = el('button', 'chip');
+      b.type = 'button';
+      b.setAttribute('aria-selected', tp.id === TOPIC ? 'true' : 'false');
+      b.innerHTML = '<b>' + (tp.id < 10 ? '0' + tp.id : tp.id) + '</b>' + tp.name;
+      b.onclick = function(){ setTopic(tp.id); };
+      box.appendChild(b);
+    });
+  }
+  function setTopic(id){
+    TOPIC = id;
+    try{ localStorage.setItem('ms1200.topic', String(id)); }catch(e){}
+    renderChips();
+    var tp = topicOf(id);
+    $('#tname').textContent = tp.name;
+    $('#tcount').textContent = tp.count + '단어 · 미국식 원어민 발음';
+    renderList();
+    renderQuizHome();
+    stop(); stopList();
+    if (history.replaceState) history.replaceState(null, '', '?topic=' + id);
+  }
+
+  /* ---------- listen list ---------- */
+  function renderList(){
+    var tp = topicOf(TOPIC), ul = $('#wlist');
+    ul.innerHTML = '';
+    tp.words.forEach(function(x){
+      var li = el('li', 'wrow');
+      li.setAttribute('role', 'button');
+      li.tabIndex = 0;
+      var alt = (x[4] && x[4].length) ? ' <span class="alt">/ ' + x[4].join(' / ') + '</span>' : '';
+      li.innerHTML = '<span class="spk">' + SPK + '</span>' +
+        '<span class="wtxt"><span class="w1">' + x[0] + alt + '</span><span class="w2">' + (x[1] || '') + '</span></span>' +
+        '<span class="w3"><span class="pos">' + x[2] + '</span>' + x[3] + '</span>';
+      function tap(e){
+        e.preventDefault();
+        stopList();
+        document.querySelectorAll('.wrow.on').forEach(function(n){ n.classList.remove('on'); });
+        li.classList.add('on');
+        setTimeout(function(){ li.classList.remove('on'); }, 1200);
+        if (!play(x[0], 1, { onError: function(){ toast('잠시 후 다시 눌러 주세요'); } })) toast('준비 중이에요');
+      }
+      li.addEventListener('click', tap);
+      li.addEventListener('keydown', function(ev){ if (ev.key === 'Enter' || ev.key === ' ') tap(ev); });
+      ul.appendChild(li);
+    });
+  }
+  function stopList(){
+    if (LIST_STOP){ LIST_STOP(); LIST_STOP = null; }
+    var b = $('#playall');
+    b.classList.remove('stop');
+    b.innerHTML = PLAY + ' 전체 듣기';
+    document.querySelectorAll('.wrow.on').forEach(function(n){ n.classList.remove('on'); });
+  }
+  $('#playall').addEventListener('click', function(){
+    var b = this;
+    if (LIST_STOP){ stopList(); stop(); return; }
+    var tp = topicOf(TOPIC);
+    var rows = document.querySelectorAll('.wrow');
+    b.classList.add('stop');
+    b.innerHTML = '■ 멈춤';
+    LIST_STOP = playSeq(tp.words.map(function(x){ return x[0]; }), function(w, i){
+      document.querySelectorAll('.wrow.on').forEach(function(n){ n.classList.remove('on'); });
+      if (rows[i]){ rows[i].classList.add('on'); rows[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    }, function(){ stopList(); });
+  });
+
+  /* ---------- quiz ---------- */
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function buildQuestions(pool, n, focus){
+    var qs = [], src = shuffle((focus && focus.length ? focus : pool).slice());
+    var types = ['mean', 'word', 'listen'];
+    for (var i = 0; i < n; i++){
+      var x = src[i % src.length];
+      var others = shuffle(pool.filter(function(y){ return y[0] !== x[0] && y[3] !== x[3]; })).slice(0, 3);
+      while (others.length < 3){
+        var cand = shuffle(pool.filter(function(y){ return y[0] !== x[0]; }));
+        for (var k = 0; k < cand.length && others.length < 3; k++){
+          if (!others.some(function(o){ return o[0] === cand[k][0]; })) others.push(cand[k]);
+        }
+        break;
+      }
+      var type = types[i % 3];
+      var opts;
+      if (type === 'mean'){
+        opts = shuffle([{ t: x[3], ok: true, w: x[0] }].concat(others.map(function(o){ return { t: o[3], ok: false, w: o[0] }; })));
+      } else {
+        opts = shuffle([{ t: x[0], ok: true, w: x[0] }].concat(others.map(function(o){ return { t: o[0], ok: false, w: o[0] }; })));
+      }
+      qs.push({ type: type, w: x, opts: opts });
+    }
+    return qs;
+  }
+
+  function quizHome(){ return { state: 'home', wrong: [], score: 0 }; }
+
+  function renderQuizHome(){
+    QUIZ = null;
+    var tp = topicOf(TOPIC), box = $('#quizbody');
+    var n = Math.min(10, tp.count);
+    box.innerHTML = '';
+    var card = el('div', 'startcard');
+    card.innerHTML = '<h2>' + tp.name + ' 퀴즈</h2>' +
+      '<p>' + tp.count + '단어에서 문제를 냅니다. 틀린 문제는 해설을 보고, 끝나면 <b style="color:#FFF">틀린 문제만 다시</b> 풀어 0개가 될 때까지 반복할 수 있어요.</p>' +
+      '<button class="qbtn" id="q10">10문제 풀기<small>약 2분 · 뜻, 단어, 듣기 고르기</small></button>' +
+      '<button class="qbtn ghost" id="qall">전체 ' + tp.count + '문제 풀기<small>주제 단어 전부</small></button>';
+    box.appendChild(card);
+    $('#q10').onclick = function(){ startQuiz(tp.words, n); };
+    $('#qall').onclick = function(){ startQuiz(tp.words, tp.count); };
+  }
+
+  function startQuiz(pool, n, focus){
+    QUIZ = { state: 'q', qs: buildQuestions(pool, n, focus), i: 0, score: 0, wrong: [], pool: pool,
+             answered: false, retry: !!(focus && focus.length) };
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    var box = $('#quizbody');
+    var q = QUIZ.qs[QUIZ.i];
+    box.innerHTML = '';
+    var top = el('div', 'qtop');
+    top.innerHTML = '<span>문제 <b>' + (QUIZ.i + 1) + '</b> / ' + QUIZ.qs.length + '</span><span>' +
+      (QUIZ.retry ? '틀린 문제 다시 풀기' : '점수 ' + QUIZ.score) + '</span>';
+    box.appendChild(top);
+    var bar = el('div', 'qbar'); bar.innerHTML = '<i style="width:' + (QUIZ.i / QUIZ.qs.length * 100) + '%"></i>';
+    box.appendChild(bar);
+
+    var card = el('div', 'qcard');
+    var label = q.type === 'mean' ? '뜻 고르기' : (q.type === 'word' ? '단어 고르기' : '듣고 고르기');
+    var html = '<div class="qtype">' + label + '</div>';
+    if (q.type === 'mean'){
+      html += '<p class="qmain">' + q.w[0] + '</p><p class="qsub">' + (q.w[1] || '') + '</p>';
+    } else if (q.type === 'word'){
+      html += '<p class="qmain ko">' + q.w[3] + '</p><p class="qsub">맞는 영어 단어를 고르세요</p>';
+    } else {
+      html += '<p class="qmain ko">어떤 단어일까요?</p>' +
+        '<div class="qlisten"><button type="button" id="qplay">' + PLAY + ' 다시 듣기</button><span>원어민 발음을 듣고 고르세요</span></div>';
+    }
+    html += '<ul class="opts" id="opts"></ul><div id="fb"></div><div id="nextwrap"></div>';
+    card.innerHTML = html;
+    box.appendChild(card);
+
+    var ul = $('#opts');
+    q.opts.forEach(function(o, i){
+      var li = document.createElement('li');
+      var b = el('button', 'opt');
+      b.type = 'button';
+      b.innerHTML = '<i>' + 'ABCD'[i] + '</i><span>' + o.t + '</span>';
+      b.onclick = function(){ answer(i); };
+      li.appendChild(b);
+      ul.appendChild(li);
+    });
+    var qp = $('#qplay');
+    if (qp) qp.onclick = function(){ play(q.w[0], 1, { onError: function(){ toast('잠시 후 다시 눌러 주세요'); } }); };
+    if (q.type === 'listen') setTimeout(function(){ play(q.w[0], 1); }, 220);
+  }
+
+  function answer(choice){
+    if (QUIZ.answered) return;
+    QUIZ.answered = true;
+    var q = QUIZ.qs[QUIZ.i], ok = !!q.opts[choice].ok;
+    var btns = document.querySelectorAll('#opts .opt');
+    q.opts.forEach(function(o, i){
+      btns[i].disabled = true;
+      if (o.ok) btns[i].classList.add('ok');
+      else if (i === choice) btns[i].classList.add('no');
+      else btns[i].classList.add('dim');
+    });
+    if (ok) QUIZ.score++; else QUIZ.wrong.push(q.w);
+    var fb = $('#fb');
+    fb.innerHTML = '<div class="fb ' + (ok ? 'ok' : 'no') + '">' +
+      (ok ? '<b>정답이에요</b>' : '<b>아쉬워요</b>') + '<br>' +
+      '<b>' + q.w[0] + '</b> ' + (q.w[1] ? '<span style="color:#8C8072">' + q.w[1] + '</span> ' : '') +
+      '<span style="color:#8C8072">(' + q.w[2] + ')</span> ' + q.w[3] +
+      '<div class="say"><button type="button" id="fbplay">' + PLAY + ' 발음 듣기</button>발음과 뜻을 함께 기억해 보세요</div></div>';
+    var fbp = $('#fbplay');
+    if (fbp) fbp.onclick = function(){ play(q.w[0], 1); };
+    play(q.w[0], 1);
+    var last = QUIZ.i === QUIZ.qs.length - 1;
+    var nw = $('#nextwrap');
+    var nb = el('button', 'next', last ? '결과 보기' : '다음 문제');
+    nb.type = 'button';
+    nb.onclick = function(){
+      if (last){ renderResult(); return; }
+      QUIZ.i++; QUIZ.answered = false; renderQuestion();
+    };
+    nw.appendChild(nb);
+    nb.focus({ preventScroll: true });
+  }
+
+  function renderResult(){
+    var box = $('#quizbody');
+    var total = QUIZ.qs.length, right = total - QUIZ.wrong.length;
+    var wrong = QUIZ.wrong;
+    box.innerHTML = '';
+    var d = el('div', 'done');
+    var pct = Math.round(right / total * 100);
+    var msg = wrong.length === 0 ? '전부 맞혔어요. 이 주제는 완성!' :
+      (pct >= 80 ? '거의 다 왔어요. 틀린 문제만 다시 풀어 봐요.' : '틀린 문제를 다시 풀면 금방 올라가요.');
+    var h = '<div class="score">' + right + '<span>/ ' + total + '</span></div><p>' + msg + '</p>';
+    if (wrong.length){
+      h += '<div class="wrongbox"><h3>틀린 문제 ' + wrong.length + '개</h3><ul>';
+      var seen = {};
+      wrong.forEach(function(w, i){
+        if (seen[w[0]]) return; seen[w[0]] = 1;
+        h += '<li><b>' + w[0] + '</b> <span>' + w[3] + '</span><button type="button" data-w="' + i + '">' + PLAY + '</button></li>';
+      });
+      h += '</ul></div>';
+      h += '<button class="qbtn" id="again">틀린 문제만 다시 풀기<small>' + wrong.length + '문제 · 0개가 될 때까지</small></button>';
+    } else {
+      h += '<button class="qbtn" id="again2">같은 주제 다시 풀기<small>새 문제로 ' + Math.min(10, topicOf(TOPIC).count) + '문제</small></button>';
+    }
+    h += '<button class="qbtn ghost" id="home">주제 선택으로</button>';
+    d.innerHTML = h;
+    box.appendChild(d);
+
+    d.querySelectorAll('.wrongbox button').forEach(function(b){
+      b.onclick = function(){
+        var i = +b.getAttribute('data-w');
+        play(wrong[i][0], 1);
+      };
+    });
+    var ag = $('#again');
+    if (ag) ag.onclick = function(){
+      var pool = QUIZ.pool;
+      var uniq = [], seen2 = {};
+      wrong.forEach(function(w){ if (!seen2[w[0]]){ seen2[w[0]] = 1; uniq.push(w); } });
+      startQuiz(pool, uniq.length, uniq);
+    };
+    var ag2 = $('#again2');
+    if (ag2) ag2.onclick = function(){ startQuiz(topicOf(TOPIC).words, Math.min(10, topicOf(TOPIC).count)); };
+    $('#home').onclick = function(){ renderQuizHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  }
+
+  /* ---------- tabs ---------- */
+  $('#tab-listen').onclick = function(){ switchTab('listen'); };
+  $('#tab-quiz').onclick = function(){ switchTab('quiz'); };
+  function switchTab(name){
+    $('#tab-listen').setAttribute('aria-selected', name === 'listen' ? 'true' : 'false');
+    $('#tab-quiz').setAttribute('aria-selected', name === 'quiz' ? 'true' : 'false');
+    $('#panel-listen').hidden = name !== 'listen';
+    $('#panel-quiz').hidden = name !== 'quiz';
+    if (name !== 'listen'){ stopList(); stop(); }
+  }
+
+  /* ---------- boot ---------- */
+  var m = /[?&]topic=(\d+)/.exec(location.search);
+  var start = m ? parseInt(m[1], 10) : 0;
+  if (!start){ try{ start = parseInt(localStorage.getItem('ms1200.topic') || '1', 10); }catch(e){ start = 1; } }
+  if (!(start >= 1 && start <= 12)) start = 1;
+  TOPIC = start;
+  renderChips();
+  var tp0 = topicOf(start);
+  $('#tname').textContent = tp0.name;
+  $('#tcount').textContent = tp0.count + '단어 · 미국식 원어민 발음';
+  renderList();
+  renderQuizHome();
+})();
+</script>
+</body>
+</html>
