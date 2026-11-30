@@ -303,6 +303,8 @@ const AU={"L":0.25,"G":0.28,"F":["audio/ms_01.mp3","audio/ms_02.mp3","audio/ms_0
       b.onclick = function(){ setTopic(tp.id); };
       box.appendChild(b);
     });
+    var selc = box.querySelector('.chip[aria-selected="true"]');
+    if (selc && selc.scrollIntoView){ try{ selc.scrollIntoView({ inline: 'center', block: 'nearest' }); }catch(e){} }
   }
   function setTopic(id){
     TOPIC = id;
