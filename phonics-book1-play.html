@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>데이지 파닉스 1권 · 듣기</title>
+<title>데이지 파닉스 1권, 듣기</title>
 <meta name="theme-color" content="#FEF6DA">
 <style>
   :root{
     --ink:#2A2622; --soft:#4A443C; --gray:#8C857A; --hair:#E3DBCC;
     --cream:#FEF6DA; --coral:#DD4F32; --coral-t:#FBEDE4; --mustard:#D99419;
+    --wind:#2C79B4; --wind-t:#E9F2FA; --wind-hair:#C2DAEF;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   button{font-family:inherit}
@@ -20,49 +21,86 @@
   header .s{font-size:11px;color:var(--gray);letter-spacing:.08em}
 
   .card{background:var(--coral-t);border-radius:20px;padding:16px 16px 14px;position:relative;overflow:hidden}
-  .card .top{display:flex;align-items:center;justify-content:space-between}
-  .badge{background:var(--coral);color:#fff;font-weight:800;font-size:11px;letter-spacing:.1em;
-    padding:5px 9px;border-radius:8px}
-  .pg{font-size:11px;color:var(--gray);font-weight:700}
-  .big{display:flex;align-items:flex-end;gap:10px;margin:6px 0 2px}
+  .card.wind{background:var(--wind-t)}
+  .card .top{display:flex;align-items:center;gap:8px}
+  .badge{background:#fff;color:var(--soft);border:1.5px solid var(--hair);font-weight:800;font-size:11px;
+    letter-spacing:.08em;padding:5px 9px;border-radius:8px}
+  .kind{margin-left:auto;background:var(--coral);color:#fff;font-weight:800;font-size:12px;
+    letter-spacing:.01em;padding:6px 11px;border-radius:9px;white-space:nowrap}
+  .kind.wind{background:var(--wind)}
+  .pg{font-size:11px;color:var(--gray);font-weight:700;order:2}
+  .kind{order:3}
+  .big{display:flex;align-items:flex-end;gap:10px;margin:8px 0 2px}
   .big .aa{font-family:Poppins,"Segoe UI",sans-serif;font-weight:800;font-size:64px;line-height:1;color:var(--coral)}
+  .card.wind .big .aa{color:var(--wind)}
   .big .ip{font-size:17px;font-weight:700;color:#B93A21;margin-left:auto;padding-bottom:8px}
+  .card.wind .big .ip{color:#1F5F91}
   .nm{display:flex;gap:18px;margin-top:2px}
   .nm div{font-size:13px;color:var(--soft)}
   .nm b{display:block;font-size:11px;color:var(--gray);font-weight:700;letter-spacing:.06em;margin-bottom:2px}
   .nm span{font-size:19px;font-weight:800;color:var(--ink)}
+  .nm .sd{cursor:pointer}
   .nm .sd span{color:var(--coral)}
+  .card.wind .nm .sd span{color:var(--wind)}
+  .nm .sd:active{opacity:.6}
 
-  .play{display:flex;align-items:center;gap:10px;margin:14px 0 4px}
-  .btn{border:0;border-radius:14px;background:var(--coral);color:#fff;font-weight:800;font-size:15px;
-    padding:13px 18px;cursor:pointer;flex:1;box-shadow:0 2px 0 #b93a21}
+  .kd{display:flex;align-items:center;gap:7px;margin:10px 0 0;font-size:13.5px;font-weight:700;
+    color:var(--coral);background:#fff;border-radius:10px;padding:8px 11px;line-height:1.35}
+  .card.wind .kd{color:var(--wind)}
+  .kd i{width:9px;height:9px;border-radius:50%;background:currentColor;display:inline-block;flex:0 0 9px}
+
+  .play{display:flex;gap:8px;margin:12px 0 0}
+  .btn{border:0;border-radius:14px;font-weight:800;font-size:15px;padding:13px 10px;cursor:pointer;
+    color:#fff;background:var(--coral);box-shadow:0 2px 0 #b93a21}
+  .card.wind .btn.main{background:var(--wind);box-shadow:0 2px 0 #1f5f91}
   .btn:active{transform:translateY(1px);box-shadow:none}
-  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--hair);box-shadow:none;flex:0 0 54px;font-size:17px}
+  .btn.on{background:var(--ink)!important;box-shadow:0 2px 0 #000!important}
+  .play .btn{flex:1;white-space:nowrap;font-size:14.5px;letter-spacing:-.01em}
+  .btn.snd{background:#fff;color:var(--ink);box-shadow:0 2px 0 var(--hair);border:1.5px solid var(--hair)}
+  .btn.snd.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .nav{display:flex;gap:8px;margin:8px 0 4px}
+  .btn.mini{flex:1;background:#fff;color:var(--soft);border:1.5px solid var(--hair);box-shadow:none;
+    font-size:12.5px;padding:9px 6px;font-weight:700}
   .bar{height:5px;border-radius:3px;background:#fff;overflow:hidden;margin:10px 2px 2px}
-  .bar i{display:block;height:100%;width:0;background:var(--mustard);transition:width .12s linear}
+  .bar i{display:block;height:100%;width:0;background:var(--coral);transition:width .12s linear}
+  .card.wind .bar i{background:var(--wind)}
 
-  .hint{margin-top:10px;font-size:11.5px;color:#8C857A;text-align:center}
+  .hint{margin-top:10px;font-size:12.5px;color:#8C857A;text-align:center}
   .words{display:flex;gap:10px;margin-top:12px}
   .w{flex:1;background:#fff;border:1.5px solid var(--hair);border-radius:14px;padding:10px 8px;text-align:center;cursor:pointer}
   .w.on{border-color:var(--coral);box-shadow:0 0 0 3px #F7D6CB inset}
+  .card.wind .w.on{border-color:var(--wind);box-shadow:0 0 0 3px #D6E7F6 inset}
   .w .t{font-weight:800;font-size:19px;color:var(--ink)}
   .w .t em{color:var(--coral);font-style:normal}
+  .card.wind .w .t em{color:var(--wind)}
   .w .k{font-size:11px;color:var(--gray);margin-top:2px}
 
   h2{font-size:13px;color:var(--gray);font-weight:800;letter-spacing:.06em;margin:22px 2px 10px}
   .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .g{border:1.5px solid var(--hair);background:#fff;border-radius:12px;padding:8px 0 7px;text-align:center;cursor:pointer}
+  .g{border:1.5px solid var(--hair);background:#fff;border-radius:12px;padding:8px 0 7px;text-align:center;
+    cursor:pointer;border-bottom-width:4px}
+  .g.vowel{border-bottom-color:var(--coral)}
+  .g.voice{border-bottom-color:#E9A08D}
+  .g.wind{border-bottom-color:#8FBCDD}
   .g .n{font-size:10px;color:var(--gray);font-weight:700;letter-spacing:.04em}
   .g .l{font-weight:800;font-size:17px;margin-top:1px}
   .g.on{background:var(--coral);border-color:var(--coral)}
   .g.on .n,.g.on .l{color:#fff}
 
-  .tip{margin:22px 2px 0;background:#FFFDF4;border:1px solid #EFD9A8;border-radius:14px;padding:12px 14px}
+  .key{display:flex;gap:10px;margin:16px 2px 0;flex-wrap:wrap}
+  .key span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--soft)}
+  .key i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .key .k1 i{background:var(--wind)} .key .k2 i{background:var(--coral)}
+
+  .tip{margin:14px 2px 0;background:#FFFDF4;border:1px solid #EFD9A8;border-radius:14px;padding:12px 14px}
   .tip b{font-size:12px;color:var(--mustard);letter-spacing:.1em}
-  .tip p{margin:6px 0 0;font-size:13.5px;color:var(--soft);line-height:1.5}
+  .tip p{margin:6px 0 0;font-size:13.5px;color:var(--soft);line-height:1.6}
+  .tip p b{color:var(--soft);letter-spacing:0}
+  .tip .bl{color:var(--wind);font-weight:800}
+  .tip .co{color:var(--coral);font-weight:800}
   footer{margin-top:18px;font-size:11px;color:#B0A899;text-align:center;line-height:1.7}
   .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#2A2622;color:#fff;
-    font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+    font-size:13px;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
   .toast.on{opacity:1}
 </style>
 </head>
@@ -70,13 +108,14 @@
 <div class="wrap">
   <header>
     <span class="b">DAISY PHONICS 1</span>
-    <span class="s">알파벳 &amp; 자음 · 듣기</span>
+    <span class="s">알파벳 &amp; 자음, 듣기</span>
   </header>
 
-  <section class="card">
+  <section class="card" id="card">
     <div class="top">
       <span class="badge" id="badge">TRACK 01</span>
       <span class="pg" id="pg">p.4</span>
+      <span class="kind" id="kind">울림소리 (모음)</span>
     </div>
     <div class="big">
       <span class="aa" id="aa">Aa</span>
@@ -84,47 +123,67 @@
     </div>
     <div class="nm">
       <div><b>이름</b><span id="nm">에이</span></div>
-      <div class="sd"><b>소리</b><span id="sd">애</span></div>
+      <div class="sd" id="sdbox" title="소리만 듣기"><b>소리 (눌러서 듣기)</b><span id="sd">애</span></div>
     </div>
+    <p class="kd" id="kd"><i></i><span id="kdt">목이 울리는 소리예요, 손을 대면 떨림이 느껴져요</span></p>
     <div class="play">
-      <button class="btn" id="play">▶︎  듣기</button>
-      <button class="btn ghost" id="prev">◀</button>
-      <button class="btn ghost" id="next">▶</button>
+      <button class="btn main" id="play">▶︎ 전체 듣기</button>
+      <button class="btn snd" id="snd">🔊 소리만 듣기</button>
+    </div>
+    <div class="nav">
+      <button class="btn mini" id="prev">◀ 이전 글자</button>
+      <button class="btn mini" id="next">다음 글자 ▶</button>
     </div>
     <div class="bar"><i id="bar"></i></div>
     <div class="words" id="words"></div>
     <div class="hint" id="hint"></div>
   </section>
 
+  <div class="key"><span class="k1"><i></i>바람소리 9자</span><span class="k2"><i></i>울림소리 17자</span></div>
+
   <h2>트랙 번호로 바로 듣기</h2>
   <div class="grid" id="grid"></div>
 
   <div class="tip">
     <b>TIP</b>
-    <p>단어가 기억 안 나면 알파벳만 읽어도 괜찮아요!<br>이름(에이)과 소리(애)를 먼저 익히고, 단어는 천천히 붙여 주세요.</p>
+    <p><span class="bl">바람소리</span>(무성음)는 목이 울리지 않고 바람만 나는 소리예요. C F H K P Q S T X<br>
+    <span class="co">울림소리</span>(유성음)는 목에 손을 대면 울리는 소리예요. B D G J L M N R V W Y Z<br>
+    모음 A E I O U 는 늘 울리는 소리라서 울림소리로 묶었어요.</p>
   </div>
 
-  <footer>데이지의 쉬운 영어<br>책에 적힌 번호를 그대로 누르면 그 글자의 이름과 단어가 들려요.</footer>
+  <footer>데이지의 쉬운 영어<br>책에 적힌 번호를 그대로 누르면 그 글자의 소리와 이름이 들려요.</footer>
 </div>
 <div class="toast" id="toast"></div>
 
 <script>
-var DATA = [{"t":"01","ch":"A","page":4,"name":"에이","sound":"애","ipa":"/æ/","tip":"입을 크게 벌려 “애!”","words":[{"w":"apple","k":"사과"},{"w":"ant","k":"개미"}],"st":{"name":0.12,"w1":1.056,"w2":1.99,"name2":3.152},"dur":3.737},{"t":"02","ch":"B","page":5,"name":"비","sound":"브","ipa":"/b/","tip":"입술을 붙였다 “브!”","words":[{"w":"ball","k":"공"},{"w":"bear","k":"곰"}],"st":{"name":0.12,"w1":0.989,"w2":1.863,"name2":3.001},"dur":3.521},{"t":"03","ch":"C","page":6,"name":"씨","sound":"크","ipa":"/k/","tip":"목 뒤에서 터뜨려 “크!”","words":[{"w":"cat","k":"고양이"},{"w":"car","k":"자동차"}],"st":{"name":0.12,"w1":1.095,"w2":2.051,"name2":3.199},"dur":3.824},{"t":"04","ch":"D","page":9,"name":"디","sound":"드","ipa":"/d/","tip":"혀끝을 올려 “드!”","words":[{"w":"dog","k":"강아지"},{"w":"duck","k":"오리"}],"st":{"name":0.12,"w1":1.048,"w2":1.967,"name2":3.127},"dur":3.705},{"t":"05","ch":"E","page":10,"name":"이","sound":"에","ipa":"/e/","tip":"입꼬리를 옆으로 “에!”","words":[{"w":"egg","k":"달걀"},{"w":"elephant","k":"코끼리"}],"st":{"name":0.12,"w1":1.028,"w2":1.911,"name2":3.33},"dur":3.888},{"t":"06","ch":"F","page":11,"name":"에프","sound":"프","ipa":"/f/","tip":"윗니로 아랫입술을 “프!”","words":[{"w":"fish","k":"물고기"},{"w":"frog","k":"개구리"}],"st":{"name":0.12,"w1":1.037,"w2":1.987,"name2":3.216},"dur":3.783},{"t":"07","ch":"G","page":14,"name":"쥐","sound":"그","ipa":"/g/","tip":"목을 울리며 “그!”","words":[{"w":"goat","k":"염소"},{"w":"gift","k":"선물"}],"st":{"name":0.12,"w1":1.1,"w2":2.017,"name2":3.164},"dur":3.794},{"t":"08","ch":"H","page":15,"name":"에이치","sound":"흐","ipa":"/h/","tip":"숨을 내쉬며 “흐!”","words":[{"w":"hat","k":"모자"},{"w":"horse","k":"말"}],"st":{"name":0.12,"w1":1.139,"w2":2.072,"name2":3.306},"dur":3.975},{"t":"09","ch":"I","page":16,"name":"아이","sound":"이","ipa":"/ɪ/","tip":"입을 살짝 벌려 “이!”","words":[{"w":"igloo","k":"이글루"},{"w":"iguana","k":"이구아나"}],"st":{"name":0.12,"w1":1.101,"w2":2.107,"name2":3.469},"dur":4.1},{"t":"10","ch":"J","page":19,"name":"제이","sound":"즈","ipa":"/dʒ/","tip":"입술을 앞으로 “즈!”","words":[{"w":"jam","k":"잼"},{"w":"juice","k":"주스"}],"st":{"name":0.12,"w1":1.093,"w2":2.023,"name2":3.242},"dur":3.865},{"t":"11","ch":"K","page":20,"name":"케이","sound":"크","ipa":"/k/","tip":"목 뒤에서 터뜨려 “크!”","words":[{"w":"key","k":"열쇠"},{"w":"kite","k":"연"}],"st":{"name":0.12,"w1":1.067,"w2":1.967,"name2":3.166},"dur":3.763},{"t":"12","ch":"L","page":21,"name":"엘","sound":"를","ipa":"/l/","tip":"혀끝을 윗잇몸에 “을!”","words":[{"w":"lion","k":"사자"},{"w":"leaf","k":"잎"}],"st":{"name":0.12,"w1":0.997,"w2":1.978,"name2":3.164},"dur":3.691},{"t":"13","ch":"M","page":24,"name":"엠","sound":"므","ipa":"/m/","tip":"입을 다물고 “음!”","words":[{"w":"monkey","k":"원숭이"},{"w":"milk","k":"우유"}],"st":{"name":0.12,"w1":1.039,"w2":2.093,"name2":3.25},"dur":3.819},{"t":"14","ch":"N","page":25,"name":"엔","sound":"느","ipa":"/n/","tip":"혀끝을 올리고 “느!”","words":[{"w":"nest","k":"둥지"},{"w":"nose","k":"코"}],"st":{"name":0.12,"w1":1.063,"w2":2.062,"name2":3.308},"dur":3.902},{"t":"15","ch":"O","page":26,"name":"오","sound":"아","ipa":"/ɑ/","tip":"입을 동그랗게 “아!”","words":[{"w":"octopus","k":"문어"},{"w":"orange","k":"오렌지"}],"st":{"name":0.12,"w1":1.073,"w2":2.367,"name2":3.666},"dur":4.269},{"t":"16","ch":"P","page":29,"name":"피","sound":"프","ipa":"/p/","tip":"입술을 붙였다 “프!”","words":[{"w":"pig","k":"돼지"},{"w":"pen","k":"펜"}],"st":{"name":0.12,"w1":1.026,"w2":1.874,"name2":3.04},"dur":3.597},{"t":"17","ch":"Q","page":30,"name":"큐","sound":"크","ipa":"/kw/","tip":"크+우로 이어서 “크우!”","words":[{"w":"queen","k":"여왕"},{"w":"quilt","k":"이불"}],"st":{"name":0.12,"w1":1.103,"w2":2.019,"name2":3.209},"dur":3.841},{"t":"18","ch":"R","page":31,"name":"알","sound":"르","ipa":"/r/","tip":"혀를 말아 “르!”","words":[{"w":"rabbit","k":"토끼"},{"w":"robot","k":"로봇"}],"st":{"name":0.12,"w1":1.038,"w2":2.052,"name2":3.38},"dur":3.948},{"t":"19","ch":"S","page":34,"name":"에스","sound":"스","ipa":"/s/","tip":"이 사이로 바람 “스!”","words":[{"w":"sun","k":"해"},{"w":"snake","k":"뱀"}],"st":{"name":0.12,"w1":1.044,"w2":2.035,"name2":3.325},"dur":3.899},{"t":"20","ch":"T","page":35,"name":"티","sound":"트","ipa":"/t/","tip":"혀끝을 톡 “트!”","words":[{"w":"tiger","k":"호랑이"},{"w":"tree","k":"나무"}],"st":{"name":0.12,"w1":1.055,"w2":2.071,"name2":3.254},"dur":3.839},{"t":"21","ch":"U","page":36,"name":"유","sound":"어","ipa":"/ʌ/","tip":"입을 살짝 벌려 “어!”","words":[{"w":"umbrella","k":"우산"},{"w":"up","k":"위로"}],"st":{"name":0.12,"w1":1.07,"w2":2.169,"name2":3.175},"dur":3.776},{"t":"22","ch":"V","page":39,"name":"브이","sound":"브","ipa":"/v/","tip":"윗니로 아랫입술 “브!”","words":[{"w":"van","k":"밴"},{"w":"violin","k":"바이올린"}],"st":{"name":0.12,"w1":1.053,"w2":1.976,"name2":3.345},"dur":3.928},{"t":"23","ch":"W","page":40,"name":"더블유","sound":"우","ipa":"/w/","tip":"입술을 오므려 “우!”","words":[{"w":"watch","k":"손목시계"},{"w":"window","k":"창문"}],"st":{"name":0.12,"w1":1.279,"w2":2.289,"name2":3.563},"dur":4.372},{"t":"24","ch":"X","page":41,"name":"엑스","sound":"크스","ipa":"/ks/","tip":"크+스로 이어서 “크스!”","words":[{"w":"fox","k":"여우"},{"w":"box","k":"상자"}],"st":{"name":0.12,"w1":1.128,"w2":2.189,"name2":3.441},"dur":4.099},{"t":"25","ch":"Y","page":44,"name":"와이","sound":"이","ipa":"/j/","tip":"입꼬리를 옆으로 “이!”","words":[{"w":"yoyo","k":"요요"},{"w":"yarn","k":"실뭉치"}],"st":{"name":0.12,"w1":1.055,"w2":2.084,"name2":3.244},"dur":3.83},{"t":"26","ch":"Z","page":45,"name":"지","sound":"즈","ipa":"/z/","tip":"벌처럼 울리며 “즈!”","words":[{"w":"zebra","k":"얼룩말"},{"w":"zipper","k":"지퍼"}],"st":{"name":0.12,"w1":1.101,"w2":2.12,"name2":3.364},"dur":3.994}];
-var cur = 0, audio = new Audio(), playing = false, stopAt = null, toastT = null;
+var DATA = [{"t":"01","ch":"A","page":4,"name":"에이","sound":"애","ipa":"/æ/","tip":"입을 크게 벌려 “애!”","words":[{"w":"apple","k":"사과"},{"w":"ant","k":"개미"}],"st":{"name":0.12,"w1":1.056,"w2":1.99,"name2":3.152},"dur":3.737},{"t":"02","ch":"B","page":5,"name":"비","sound":"브","ipa":"/b/","tip":"입술을 붙였다 “브!”","words":[{"w":"ball","k":"공"},{"w":"bear","k":"곰"}],"st":{"name":0.12,"w1":0.989,"w2":1.863,"name2":3.001},"dur":3.521},{"t":"03","ch":"C","page":6,"name":"씨","sound":"크","ipa":"/k/","tip":"목 뒤에서 터뜨려 “크!”","words":[{"w":"cat","k":"고양이"},{"w":"car","k":"자동차"}],"st":{"name":0.12,"w1":1.095,"w2":2.051,"name2":3.199},"dur":3.824},{"t":"04","ch":"D","page":9,"name":"디","sound":"드","ipa":"/d/","tip":"혀끝을 올려 “드!”","words":[{"w":"dog","k":"강아지"},{"w":"duck","k":"오리"}],"st":{"name":0.12,"w1":1.048,"w2":1.967,"name2":3.127},"dur":3.705},{"t":"05","ch":"E","page":10,"name":"이","sound":"에","ipa":"/e/","tip":"입꼬리를 옆으로 “에!”","words":[{"w":"egg","k":"달걀"},{"w":"elephant","k":"코끼리"}],"st":{"name":0.12,"w1":1.028,"w2":1.911,"name2":3.33},"dur":3.888},{"t":"06","ch":"F","page":11,"name":"에프","sound":"프","ipa":"/f/","tip":"윗니로 아랫입술을 “프!”","words":[{"w":"fish","k":"물고기"},{"w":"frog","k":"개구리"}],"st":{"name":0.12,"w1":1.037,"w2":1.987,"name2":3.216},"dur":3.783},{"t":"07","ch":"G","page":14,"name":"쥐","sound":"그","ipa":"/g/","tip":"목을 울리며 “그!”","words":[{"w":"goat","k":"염소"},{"w":"gift","k":"선물"}],"st":{"name":0.12,"w1":1.1,"w2":2.017,"name2":3.164},"dur":3.794},{"t":"08","ch":"H","page":15,"name":"에이치","sound":"흐","ipa":"/h/","tip":"숨을 내쉬며 “흐!”","words":[{"w":"hat","k":"모자"},{"w":"horse","k":"말"}],"st":{"name":0.12,"w1":1.139,"w2":2.072,"name2":3.306},"dur":3.975},{"t":"09","ch":"I","page":16,"name":"아이","sound":"이","ipa":"/ɪ/","tip":"입을 살짝 벌려 “이!”","words":[{"w":"igloo","k":"이글루"},{"w":"iguana","k":"이구아나"}],"st":{"name":0.12,"w1":1.101,"w2":2.107,"name2":3.469},"dur":4.1},{"t":"10","ch":"J","page":19,"name":"제이","sound":"쥐","ipa":"/dʒ/","tip":"입술을 앞으로 내밀어 “쥐!”","words":[{"w":"jam","k":"잼"},{"w":"juice","k":"주스"}],"st":{"name":0.12,"w1":1.093,"w2":2.023,"name2":3.242},"dur":3.865},{"t":"11","ch":"K","page":20,"name":"케이","sound":"크","ipa":"/k/","tip":"목 뒤에서 터뜨려 “크!”","words":[{"w":"key","k":"열쇠"},{"w":"kite","k":"연"}],"st":{"name":0.12,"w1":1.067,"w2":1.967,"name2":3.166},"dur":3.763},{"t":"12","ch":"L","page":21,"name":"엘","sound":"을","ipa":"/l/","tip":"혀끝을 윗잇몸에 “을!”","words":[{"w":"lion","k":"사자"},{"w":"leaf","k":"잎"}],"st":{"name":0.12,"w1":0.997,"w2":1.978,"name2":3.164},"dur":3.691},{"t":"13","ch":"M","page":24,"name":"엠","sound":"므","ipa":"/m/","tip":"입을 다물고 “음!”","words":[{"w":"monkey","k":"원숭이"},{"w":"milk","k":"우유"}],"st":{"name":0.12,"w1":1.039,"w2":2.093,"name2":3.25},"dur":3.819},{"t":"14","ch":"N","page":25,"name":"엔","sound":"느","ipa":"/n/","tip":"혀끝을 올리고 “느!”","words":[{"w":"nest","k":"둥지"},{"w":"nose","k":"코"}],"st":{"name":0.12,"w1":1.063,"w2":2.062,"name2":3.308},"dur":3.902},{"t":"15","ch":"O","page":26,"name":"오","sound":"아","ipa":"/ɑ/","tip":"입을 동그랗게 “아!”","words":[{"w":"octopus","k":"문어"},{"w":"orange","k":"오렌지"}],"st":{"name":0.12,"w1":1.073,"w2":2.367,"name2":3.666},"dur":4.269},{"t":"16","ch":"P","page":29,"name":"피","sound":"프","ipa":"/p/","tip":"입술을 붙였다 “프!”","words":[{"w":"pig","k":"돼지"},{"w":"pen","k":"펜"}],"st":{"name":0.12,"w1":1.026,"w2":1.874,"name2":3.04},"dur":3.597},{"t":"17","ch":"Q","page":30,"name":"큐","sound":"쿼","ipa":"/kw/","tip":"크+우로 이어서 “쿼!”","words":[{"w":"queen","k":"여왕"},{"w":"quilt","k":"이불"}],"st":{"name":0.12,"w1":1.103,"w2":2.019,"name2":3.209},"dur":3.841},{"t":"18","ch":"R","page":31,"name":"알","sound":"르","ipa":"/r/","tip":"혀를 말아 “르!”","words":[{"w":"rabbit","k":"토끼"},{"w":"robot","k":"로봇"}],"st":{"name":0.12,"w1":1.038,"w2":2.052,"name2":3.38},"dur":3.948},{"t":"19","ch":"S","page":34,"name":"에스","sound":"스","ipa":"/s/","tip":"이 사이로 바람 “스!”","words":[{"w":"sun","k":"해"},{"w":"snake","k":"뱀"}],"st":{"name":0.12,"w1":1.044,"w2":2.035,"name2":3.325},"dur":3.899},{"t":"20","ch":"T","page":35,"name":"티","sound":"트","ipa":"/t/","tip":"혀끝을 톡 “트!”","words":[{"w":"tiger","k":"호랑이"},{"w":"tree","k":"나무"}],"st":{"name":0.12,"w1":1.055,"w2":2.071,"name2":3.254},"dur":3.839},{"t":"21","ch":"U","page":36,"name":"유","sound":"어","ipa":"/ʌ/","tip":"입을 살짝 벌려 “어!”","words":[{"w":"umbrella","k":"우산"},{"w":"up","k":"위로"}],"st":{"name":0.12,"w1":1.07,"w2":2.169,"name2":3.175},"dur":3.776},{"t":"22","ch":"V","page":39,"name":"브이","sound":"브","ipa":"/v/","tip":"윗니로 아랫입술 “브!”","words":[{"w":"van","k":"밴"},{"w":"violin","k":"바이올린"}],"st":{"name":0.12,"w1":1.053,"w2":1.976,"name2":3.345},"dur":3.928},{"t":"23","ch":"W","page":40,"name":"더블유","sound":"워","ipa":"/w/","tip":"입술을 오므려 “워!”","words":[{"w":"watch","k":"손목시계"},{"w":"window","k":"창문"}],"st":{"name":0.12,"w1":1.279,"w2":2.289,"name2":3.563},"dur":4.372},{"t":"24","ch":"X","page":41,"name":"엑스","sound":"크스","ipa":"/ks/","tip":"크+스로 이어서 “크스!”","words":[{"w":"fox","k":"여우"},{"w":"box","k":"상자"}],"st":{"name":0.12,"w1":1.128,"w2":2.189,"name2":3.441},"dur":4.099},{"t":"25","ch":"Y","page":44,"name":"와이","sound":"이","ipa":"/j/","tip":"입꼬리를 옆으로 “이!”","words":[{"w":"yoyo","k":"요요"},{"w":"yarn","k":"실뭉치"}],"st":{"name":0.12,"w1":1.055,"w2":2.084,"name2":3.244},"dur":3.83},{"t":"26","ch":"Z","page":45,"name":"지","sound":"즈","ipa":"/z/","tip":"벌처럼 울리며 “즈!”","words":[{"w":"zebra","k":"얼룩말"},{"w":"zipper","k":"지퍼"}],"st":{"name":0.12,"w1":1.101,"w2":2.12,"name2":3.364},"dur":3.994}];
+
+var WIND = 'CFHKPQSTX', VOWEL = 'AEIOU';
+var KIND = {
+  wind:  {label:'바람소리 (무성음)', desc:'목이 울리지 않고 바람만 나는 소리예요'},
+  voice: {label:'울림소리 (유성음)', desc:'목에 손을 대면 울리는 소리예요'},
+  vowel: {label:'울림소리 (모음)',   desc:'목이 울리는 소리예요, 소리를 길게 낼 수 있어요'}
+};
+function clsOf(ch){ if (VOWEL.indexOf(ch) >= 0) return 'vowel'; if (WIND.indexOf(ch) >= 0) return 'wind'; return 'voice'; }
+
+var cur = 0, mode = null, rep = 0, reps = 3, repT = null, toastT = null;
+var ph = new Audio(), tr = new Audio();
+ph.preload = 'auto'; tr.preload = 'auto';
+var phDur = 0.4, trDur = 3.7, total = 4, stopAt = null;
 
 function $(s){ return document.querySelector(s); }
-function pad(n){ return (n<10?'0':'')+n; }
-
 function toast(msg){
   var t = $('#toast'); t.textContent = msg; t.classList.add('on');
-  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('on'); }, 2200);
+  clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('on'); }, 2400);
 }
+function setBar(p){ $('#bar').style.width = Math.max(0, Math.min(100, p * 100)) + '%'; }
+function durOf(a, fallback){ return (isFinite(a.duration) && a.duration > 0.1) ? a.duration : fallback; }
 
 function buildGrid(){
   var g = $('#grid'); g.innerHTML = '';
   DATA.forEach(function(d, i){
     var b = document.createElement('button');
-    b.className = 'g'; b.dataset.i = i;
+    b.className = 'g ' + clsOf(d.ch); b.dataset.i = i;
     b.innerHTML = '<div class="n">' + d.t + '</div><div class="l">' + d.ch + d.ch.toLowerCase() + '</div>';
     b.onclick = function(){ select(i, true); };
     g.appendChild(b);
@@ -133,21 +192,26 @@ function buildGrid(){
 
 function select(i, autoplay){
   cur = (i + DATA.length) % DATA.length;
-  var d = DATA[cur];
+  var d = DATA[cur], k = clsOf(d.ch), info = KIND[k];
+
+  $('#card').className = 'card ' + (k === 'wind' ? 'wind' : '');
   $('#badge').textContent = 'TRACK ' + d.t;
   $('#pg').textContent = 'p.' + d.page;
+  $('#kind').textContent = info.label;
+  $('#kind').className = 'kind' + (k === 'wind' ? ' wind' : '');
   $('#aa').textContent = d.ch + d.ch.toLowerCase();
   $('#ip').textContent = d.ipa;
   $('#nm').textContent = d.name;
   $('#sd').textContent = d.sound;
+  $('#kdt').textContent = info.desc;
   $('#hint').textContent = d.tip;
 
   var w = $('#words'); w.innerHTML = '';
-  d.words.forEach(function(o, k){
+  d.words.forEach(function(o, n){
     var el = document.createElement('button');
-    el.className = 'w'; el.dataset.k = k;
+    el.className = 'w'; el.dataset.k = n;
     el.innerHTML = '<div class="t"><em>' + o.w[0] + '</em>' + o.w.slice(1) + '</div><div class="k">' + o.k + '</div>';
-    el.onclick = function(){ playWord(k); };
+    el.onclick = function(){ playWord(n); };
     w.appendChild(el);
   });
 
@@ -156,16 +220,11 @@ function select(i, autoplay){
   });
 
   stop();
-  audio = new Audio('audio/tr' + d.t + '.mp3');
-  audio.preload = 'auto';
-  audio.addEventListener('timeupdate', function(){
-    $('#bar').style.width = (audio.currentTime / (d.dur||1) * 100) + '%';
-    if (stopAt && audio.currentTime >= stopAt){ stopAt = null; stop(); }
-  });
-  audio.addEventListener('error', function(){ toast('음원을 불러오지 못했어요. 연결을 확인해 주세요.'); });
-  audio.addEventListener('ended', function(){ playing = false; $('#play').textContent = '▶︎  듣기'; $('#bar').style.width = '0'; });
+  phDur = 0.4; trDur = d.dur || 3.7; total = phDur + trDur;
+  ph.src = 'audio/ph' + d.t + '.mp3';
+  tr.src = 'audio/tr' + d.t + '.mp3';
   setHash(d.t);
-  if (autoplay) start();
+  if (autoplay) playAll();
 }
 
 function setHash(t){
@@ -173,40 +232,106 @@ function setHash(t){
   else location.hash = 't' + t;
 }
 
-function start(){
-  if (stopAt === null) $('#bar').style.width = '0';
-  var p = audio.play();
-  if (p && p.catch) p.catch(function(){ toast('재생하려면 한 번 더 눌러 주세요.'); });
-  playing = true; $('#play').textContent = '❚❚  일시정지';
+function labels(){
+  $('#play').textContent = (mode === 'all') ? '❚❚ 일시정지' : '▶︎ 전체 듣기';
+  $('#play').classList.toggle('on', mode === 'all');
+  $('#snd').textContent = (mode === 'sound') ? '❚❚ 멈추기' : '🔊 소리만 듣기';
+  $('#snd').classList.toggle('on', mode === 'sound');
+}
+
+function playAll(){
+  if (mode === 'all'){ stop(); return; }
+  stop();
+  mode = 'all'; labels();
+  phDur = durOf(ph, 0.4); total = phDur + trDur;
+  ph.currentTime = 0;
+  var p = ph.play(); if (p && p.catch) p.catch(function(){ toast('한 번 더 눌러 주세요.'); });
+}
+
+function playSound(){
+  if (mode === 'sound'){ stop(); return; }
+  stop();
+  mode = 'sound'; rep = 1; labels();
+  phDur = durOf(ph, 0.4);
+  ph.currentTime = 0;
+  var p = ph.play(); if (p && p.catch) p.catch(function(){ toast('한 번 더 눌러 주세요.'); });
+}
+
+function playWord(n){
+  stop();
+  var d = DATA[cur];
+  var t0 = n === 0 ? d.st.w1 : d.st.w2;
+  var t1 = n === 0 ? d.st.w2 - 0.10 : d.st.name2 - 0.12;
+  mode = 'word'; labels();
+  tr.currentTime = Math.max(0, t0 - 0.10);
+  stopAt = t1;
+  tr.play();
+  var el = document.querySelector('.w[data-k="' + n + '"]');
+  if (el) el.classList.add('on');
+  setTimeout(function(){ var e = document.querySelector('.w[data-k="' + n + '"]'); if (e) e.classList.remove('on'); }, (t1 - t0) * 1000);
 }
 
 function stop(){
-  audio.pause(); stopAt = null; playing = false;
-  $('#play').textContent = '▶︎  듣기';
-  $('#bar').style.width = '0';
-}
-
-function playWord(k){
-  var d = DATA[cur];
-  var t0 = k === 0 ? d.st.w1 : d.st.w2;
-  var t1 = k === 0 ? d.st.w2 - 0.10 : d.st.name2 - 0.12;
-  audio.currentTime = Math.max(0, t0 - 0.10);
-  stopAt = t1;
-  start();
+  clearTimeout(repT);
+  ph.pause(); tr.pause();
+  try { ph.currentTime = 0; } catch(e){}
+  stopAt = null; mode = null; rep = 0;
+  labels(); setBar(0);
   Array.prototype.forEach.call(document.querySelectorAll('.w'), function(b){ b.classList.remove('on'); });
-  var el = document.querySelector('.w[data-k="' + k + '"]');
-  if (el) el.classList.add('on');
-  setTimeout(function(){ var e = document.querySelector('.w[data-k="' + k + '"]'); if (e) e.classList.remove('on'); }, (t1-t0)*1000);
 }
 
-$('#play').onclick = function(){ playing ? stop() : start(); };
-$('#prev').onclick = function(){ select(cur - 1, true); };
-$('#next').onclick = function(){ select(cur + 1, true); };
+ph.addEventListener('ended', function(){
+  if (mode === 'all'){
+    tr.currentTime = 0;
+    tr.play();
+  } else if (mode === 'sound'){
+    if (rep < reps){
+      repT = setTimeout(function(){
+        rep++; ph.currentTime = 0;
+        var p = ph.play(); if (p && p.catch) p.catch(function(){});
+      }, 320);
+    } else {
+      stop();
+    }
+  }
+});
+
+ph.addEventListener('loadedmetadata', function(){ phDur = durOf(ph, phDur); total = phDur + trDur; });
+ph.addEventListener('timeupdate', function(){
+  var pd = durOf(ph, phDur);
+  if (mode === 'sound'){
+    setBar(((rep - 1) + (ph.currentTime / pd)) / reps);
+  } else if (mode === 'all'){
+    setBar(ph.currentTime / total);
+  }
+});
+ph.addEventListener('error', function(){ toast('소리 파일을 불러오지 못했어요.'); });
+
+tr.addEventListener('timeupdate', function(){
+  if (mode === 'all') setBar((phDur + tr.currentTime) / total);
+  else if (mode === 'word') setBar(tr.currentTime / trDur);
+  if (stopAt !== null && tr.currentTime >= stopAt){
+    stopAt = null;
+    tr.pause();
+    mode = null; labels(); setBar(0);
+    Array.prototype.forEach.call(document.querySelectorAll('.w'), function(b){ b.classList.remove('on'); });
+  }
+});
+tr.addEventListener('ended', function(){
+  if (mode === 'all'){ stop(); }
+});
+tr.addEventListener('error', function(){ toast('음원을 불러오지 못했어요. 연결을 확인해 주세요.'); });
+
+$('#play').onclick = playAll;
+$('#snd').onclick = playSound;
+$('#sdbox').onclick = playSound;
+$('#prev').onclick = function(){ select(cur - 1, false); };
+$('#next').onclick = function(){ select(cur + 1, false); };
 
 document.addEventListener('keydown', function(e){
   if (e.key === 'ArrowLeft') select(cur - 1, false);
   if (e.key === 'ArrowRight') select(cur + 1, false);
-  if (e.key === ' ') { e.preventDefault(); playing ? stop() : start(); }
+  if (e.key === ' '){ e.preventDefault(); mode === 'all' ? stop() : playAll(); }
 });
 
 (function init(){
