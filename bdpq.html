@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFAE8">
+<title>거울 알파벳 b, d, p, q | 데이지 이지 잉글리시</title>
+<meta name="description" content="모양이 닮은 b, d, p, q를 색과 소리로 구분하는 초등 파닉스 웹 퀴즈. 한눈에 보기와 12문제 퀴즈.">
+<style>
+:root{--cream:#FFFAE8;--butter:#FFD646;--blue:#2563EB;--coral:#DC4A30;--ink:#1F2430;--muted:#6B7280;--line:#E6DEC5;--green:#2E9E6E;--ac:#2563EB;--ac-soft:rgba(37,99,235,.13)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:#F3EDD8;color:var(--ink);font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font-family:inherit}
+.app{max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--cream);padding:14px 16px 18px;display:flex;flex-direction:column}
+.brand{font-family:'Poppins',system-ui,sans-serif;font-weight:600;font-size:10px;letter-spacing:.15em;color:var(--coral)}
+h1{font-size:22px;font-weight:800;margin:4px 0 10px;letter-spacing:-.01em;line-height:1.22}
+h1 .blue{color:var(--blue)}h1 .coral{color:var(--coral)}
+.tabs{display:flex;background:#EFE7CE;border-radius:14px;padding:4px;gap:4px}
+.tab{flex:1;border:0;background:transparent;border-radius:11px;padding:11px 6px;font-weight:700;font-size:14.5px;color:#7A7260;cursor:pointer;transition:background .15s,color .15s}
+.tab.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(31,36,48,.12)}
+main{flex:1;display:flex;flex-direction:column;margin-top:12px}
+.view{display:none}.view.on{display:block}
+.lead{margin:0 0 10px;font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.lt{display:block;width:auto}
+/* 한눈에 보기 */
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lcard{position:relative;border:2px solid var(--line);background:#fff;border-radius:18px;padding:9px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,box-shadow .15s,transform .1s}
+.lcard:active{transform:scale(.98)}
+.lcard[data-ch="b"],.lcard[data-ch="p"]{--ac:var(--blue);--ac-soft:rgba(37,99,235,.13)}
+.lcard[data-ch="d"],.lcard[data-ch="q"]{--ac:var(--coral);--ac-soft:rgba(220,74,48,.13)}
+.lcard .ltag{font-size:11.5px;font-weight:700;color:var(--muted)}
+.lcard .ltwrap{height:78px;display:flex;align-items:center;justify-content:center;margin:1px 0 2px}
+.lcard .ltwrap .lt{height:78px}
+.lcard .lrule{font-size:13px;font-weight:800;line-height:1.35}
+.lcard .lrule i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--ac)}
+.lcard .lrule small{display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:1px}
+.lcard.on{border-color:var(--ac);box-shadow:0 0 0 4px var(--ac-soft)}
+.lcard.on .ltag{color:var(--ac)}
+.detail{margin-top:12px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:13px 14px 12px;transition:border-color .15s}
+.detail.coral{--ac:var(--coral);--ac-soft:rgba(220,74,48,.13)}
+.dhead{display:flex;align-items:center;gap:12px}
+.dletter{width:66px;height:74px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--cream);border-radius:15px}
+.dletter .lt{height:58px}
+.dtag{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--ac);border-radius:999px;padding:3px 10px}
+.drule{font-size:16.5px;font-weight:800;margin-top:6px;line-height:1.3}
+.drule i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--ac)}
+.dmemo{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:3px}
+.words{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wchip{border:2px solid var(--line);background:var(--cream);border-radius:14px;padding:8px 4px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;font:inherit;color:inherit;cursor:pointer;transition:border-color .15s,background .15s,transform .1s}
+.wchip:active{transform:scale(.97)}
+.wchip .ic{width:40px;height:40px}
+.wchip .w{font-family:'Poppins','Nunito','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:800;font-size:15px;line-height:1.15}
+.wchip .kr{font-size:11px;color:var(--muted);font-weight:500}
+.wchip .spk{font-size:10.5px;color:var(--ac);font-weight:800;margin-top:2px;display:inline-flex;align-items:center;gap:3px}
+.wchip .spkic{width:12px;height:12px}
+.wchip.play{border-color:var(--ac);background:#fff;box-shadow:0 0 0 3px var(--ac-soft)}
+.dnote{font-size:11.5px;color:var(--muted);margin-top:9px;text-align:center;font-weight:500}
+/* 퀴즈 */
+.qtop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.qcount{font-size:12.5px;font-weight:800;min-width:50px}
+.qbar{flex:1;height:8px;background:#EFE7CE;border-radius:99px;overflow:hidden}
+.qbar i{display:block;height:100%;width:0;background:var(--butter);border-radius:99px;transition:width .25s}
+.qscore{font-size:12.5px;font-weight:800;color:var(--muted);min-width:54px;text-align:right}
+.qcard{background:#fff;border:2px solid var(--line);border-radius:22px;padding:14px}
+.qtype{display:inline-block;font-size:11.5px;font-weight:800;color:#7A5C00;background:#FFEBA8;border-radius:999px;padding:4px 10px}
+.qprompt{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:170px;padding:8px 0 4px;text-align:center}
+.qinstr{font-size:14.5px;font-weight:800;margin-bottom:8px;word-break:keep-all}
+.wrongitem span{word-break:keep-all}
+.shape-tile{width:124px;height:138px;border-radius:20px;background:var(--cream);border:2px dashed #D9D0B4;display:flex;align-items:center;justify-content:center}
+.shape-tile .lt{height:100px}
+.wrow{display:flex;align-items:center;gap:14px}
+.wrow .ic{width:82px;height:82px;flex:none}
+.wblank{display:flex;align-items:center;gap:2px;font-family:'Poppins','Nunito','Arial Rounded MT Bold',system-ui,sans-serif;font-weight:800;font-size:50px;line-height:1;letter-spacing:.01em}
+.wblank .blank{display:inline-block;width:.72em;height:.9em;border:3px solid var(--ink);border-radius:10px;background:var(--cream);margin-right:3px}
+.wkr{font-size:14px;font-weight:700;color:var(--muted);margin-top:5px}
+.hintbtn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;color:var(--blue);cursor:pointer}
+.hintbtn:active{transform:scale(.97)}
+.hintbtn.play{border-color:var(--blue);background:#EEF3FF}
+.hintbtn .spkic{width:14px;height:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.opt{height:76px;border:2px solid var(--line);background:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:border-color .15s,background .15s,opacity .15s,transform .1s;padding:0}
+.opt:active{transform:scale(.97)}
+.opt .lt{height:54px}
+.opt.correct{border-color:var(--green);background:#E9F8EF}
+.opt.wrong{border-color:var(--coral);background:#FDECE7;animation:shake .3s}
+.opt.dim{opacity:.4}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{display:none;margin-top:11px;border-radius:16px;padding:11px 13px;font-size:13.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+.fb.show{display:block}
+.fb.ok{background:#E9F8EF;color:#185E40}
+.fb.no{background:#FDECE7;color:#A2331D}
+.fb b{display:block;font-weight:800;font-size:14.5px}
+.fb .exp{display:block;font-size:12.5px;font-weight:600;color:#4B5563;margin-top:3px}
+.nextbtn,.bigbtn{width:100%;border:0;border-radius:16px;padding:14px;font-size:15.5px;font-weight:800;cursor:pointer;margin-top:10px;transition:transform .1s}
+.nextbtn{background:var(--ink);color:#fff}
+.bigbtn{background:var(--blue);color:#fff}
+.bigbtn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.bigbtn.butter{background:var(--butter);color:var(--ink)}
+.nextbtn:active,.bigbtn:active{transform:scale(.985)}
+.done{padding:8px 2px 2px;text-align:center}
+.scorebig{font-family:'Poppins',system-ui,sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--ink)}
+.scorebig small{font-size:24px;color:#B9B09A;font-weight:700}
+.dmsg{font-size:17px;font-weight:800;margin-top:10px;word-break:keep-all;line-height:1.35}
+.dmsg2{font-size:13px;color:var(--muted);font-weight:600;margin-top:5px;word-break:keep-all}
+.wrongbox{text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:11px 12px;margin-top:12px}
+.wrongbox h3{margin:0 0 4px;font-size:13.5px;font-weight:800}
+.wrongitem{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:6px 0;border-top:1px dashed #E3DABE}
+.wrongitem:first-of-type{border-top:0}
+.wrongitem .wq{font-family:'Poppins',system-ui,sans-serif;font-weight:800;font-size:16px;color:var(--ink);display:inline-flex;align-items:center;min-width:56px}
+.wrongitem .wq .lt{height:24px}
+.wrongitem .wq .mini{display:inline-block;width:.56em;height:.72em;border:2px solid var(--ink);border-radius:3px;margin-right:3px;background:var(--cream)}
+.wrongitem .wa{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.wrongitem .wa b{color:var(--coral);font-family:'Poppins',system-ui,sans-serif}
+.wrongitem .wa i{font-style:normal;color:var(--green);font-family:'Poppins',system-ui,sans-serif;font-weight:800}
+.best{margin-top:9px;font-size:12px;color:var(--muted);font-weight:700;min-height:16px}
+.foot{margin-top:16px;text-align:center;font-family:'Poppins',system-ui,sans-serif;font-size:11.5px;font-weight:600;color:var(--coral);letter-spacing:.02em}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:rgba(31,36,48,.92);color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;z-index:9;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">DAISY EASY ENGLISH</div>
+    <h1>거울 알파벳 <span class="blue">b</span>, <span class="coral">d</span>, <span class="blue">p</span>, <span class="coral">q</span></h1>
+    <div class="tabs" role="tablist" aria-label="학습 메뉴">
+      <button class="tab on" id="tabLearn" type="button" role="tab" aria-selected="true" aria-controls="viewLearn">한눈에 보기</button>
+      <button class="tab" id="tabQuiz" type="button" role="tab" aria-selected="false" aria-controls="viewQuiz">12문제 퀴즈</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view on" id="viewLearn" role="tabpanel" aria-labelledby="tabLearn">
+      <p class="lead">카드를 눌러 기둥과 볼의 위치를 확인하고, 단어를 눌러 영어 발음을 들어 보세요.</p>
+      <div class="lgrid">
+        <button class="lcard" type="button" data-ch="b">
+          <span class="ltag">↑ 위로 기둥</span>
+          <span class="ltwrap"><svg class="lt " viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" data-ch="b" aria-label="b" role="img"><circle cx="54" cy="63" r="21" fill="none" stroke="#1F2430" stroke-width="14.5"/><line x1="33" y1="12.5" x2="33" y2="84" stroke="#2563EB" stroke-width="14.5" stroke-linecap="round"/></svg></span>
+          <span class="lrule"><i></i>기둥은 왼쪽<small>볼은 오른쪽</small></span>
+        </button>
+        <button class="lcard" type="button" data-ch="d">
+          <span class="ltag">↑ 위로 기둥</span>
+          <span class="ltwrap"><svg class="lt " viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" data-ch="d" aria-label="d" role="img"><circle cx="46" cy="63" r="21" fill="none" stroke="#1F2430" stroke-width="14.5"/><line x1="67" y1="12.5" x2="67" y2="84" stroke="#DC4A30" stroke-width="14.5" stroke-linecap="round"/></svg></span>
+          <span class="lrule"><i></i>기둥은 오른쪽<small>볼은 왼쪽</small></span>
+        </button>
+        <button class="lcard" type="button" data-ch="p">
+          <span class="ltag">↓ 아래로 기둥</span>
+          <span class="ltwrap"><svg class="lt " viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" data-ch="p" aria-label="p" role="img"><circle cx="54" cy="63" r="21" fill="none" stroke="#1F2430" stroke-width="14.5"/><line x1="33" y1="42" x2="33" y2="99.5" stroke="#2563EB" stroke-width="14.5" stroke-linecap="round"/></svg></span>
+          <span class="lrule"><i></i>기둥은 왼쪽<small>볼은 오른쪽</small></span>
+        </button>
+        <button class="lcard" type="button" data-ch="q">
+          <span class="ltag">↓ 아래로 기둥</span>
+          <span class="ltwrap"><svg class="lt " viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" data-ch="q" aria-label="q" role="img"><circle cx="46" cy="63" r="21" fill="none" stroke="#1F2430" stroke-width="14.5"/><line x1="67" y1="42" x2="67" y2="99.5" stroke="#DC4A30" stroke-width="14.5" stroke-linecap="round"/></svg></span>
+          <span class="lrule"><i></i>기둥은 오른쪽<small>볼은 왼쪽</small></span>
+        </button>
+      </div>
+      <div class="detail" id="detail">
+        <div class="dhead">
+          <div class="dletter" id="dLetter"></div>
+          <div class="dinfo">
+            <span class="dtag" id="dTag"></span>
+            <div class="drule" id="dRule"></div>
+            <div class="dmemo" id="dMemo"></div>
+          </div>
+        </div>
+        <div class="words" id="dWords"></div>
+        <div class="dnote">단어를 누르면 원어민 발음을 들을 수 있어요.</div>
+      </div>
+    </section>
+
+    <section class="view" id="viewQuiz" role="tabpanel" aria-labelledby="tabQuiz">
+      <div id="qPlay">
+        <div class="qtop">
+          <div class="qcount" id="qCount">1 / 12</div>
+          <div class="qbar"><i id="qBar"></i></div>
+          <div class="qscore" id="qScore">맞힘 0</div>
+        </div>
+        <div class="qcard">
+          <span class="qtype" id="qType"></span>
+          <div class="qprompt" id="qPrompt"></div>
+          <div class="opts" id="qOpts"></div>
+          <div class="fb" id="qFb"></div>
+          <button class="nextbtn" id="qNext" type="button" hidden>다음 문제</button>
+        </div>
+      </div>
+      <div class="done" id="qDone" hidden>
+        <div class="scorebig" id="doneScore"></div>
+        <div class="dmsg" id="doneMsg"></div>
+        <div class="dmsg2" id="doneSub"></div>
+        <div class="best" id="doneBest"></div>
+        <div class="wrongbox" id="doneWrong" hidden></div>
+        <button class="bigbtn butter" id="retryBtn" type="button" hidden>틀린 문제만 다시 풀기</button>
+        <button class="bigbtn" id="againBtn" type="button">처음부터 다시 풀기</button>
+        <button class="bigbtn ghost" id="doneLearnBtn" type="button">한눈에 보기로 돌아가기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">@daisy_easy_english</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  'use strict';
+  var ICONS = {"ball": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <defs><clipPath id=\"ballclip\"><circle cx=\"50\" cy=\"50\" r=\"36\"/></clipPath></defs>\n    <circle cx=\"50\" cy=\"50\" r=\"36\" fill=\"#FFFFFF\"/>\n    <g clip-path=\"url(#ballclip)\">\n      <rect x=\"50\" y=\"8\" width=\"60\" height=\"84\" fill=\"#DC4A30\"/>\n      <path d=\"M50 10 Q26 50 50 90 L36 90 Q10 50 36 10 Z\" fill=\"#FFD646\"/>\n      <path d=\"M50 10 Q74 50 50 90 L64 90 Q90 50 64 10 Z\" fill=\"#2563EB\"/>\n      <circle cx=\"50\" cy=\"50\" r=\"12\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"2.4\"/>\n    </g>\n    <circle cx=\"50\" cy=\"50\" r=\"36\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"3\"/></svg>", "bed": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <rect x=\"6\" y=\"24\" width=\"13\" height=\"58\" rx=\"4\" fill=\"#B98152\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"81\" y=\"42\" width=\"13\" height=\"40\" rx=\"4\" fill=\"#B98152\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"14\" y=\"52\" width=\"74\" height=\"20\" rx=\"6\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"18\" y=\"40\" width=\"26\" height=\"16\" rx=\"6\" fill=\"#FFFAE8\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"46\" y=\"42\" width=\"42\" height=\"28\" rx=\"6\" fill=\"#8FB4FF\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <path d=\"M56 42 V70 M70 42 V70\" stroke=\"#FFFFFF\" stroke-width=\"3\" fill=\"none\"/>\n    <rect x=\"14\" y=\"70\" width=\"6\" height=\"10\" rx=\"2\" fill=\"#7A5230\"/>\n    <rect x=\"82\" y=\"70\" width=\"6\" height=\"10\" rx=\"2\" fill=\"#7A5230\"/></svg>", "bag": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <path d=\"M37 32 Q50 10 63 32\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n    <rect x=\"20\" y=\"30\" width=\"60\" height=\"58\" rx=\"14\" fill=\"#2563EB\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <path d=\"M20 44 Q20 30 34 30 H66 Q80 30 80 44 V52 H20 Z\" fill=\"#8FB4FF\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <rect x=\"43\" y=\"48\" width=\"14\" height=\"16\" rx=\"3\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"32\" y=\"66\" width=\"36\" height=\"14\" rx=\"4\" fill=\"#D6E3FF\" stroke=\"#1F2430\" stroke-width=\"2.6\"/></svg>", "dog": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <ellipse cx=\"20\" cy=\"48\" rx=\"11\" ry=\"21\" transform=\"rotate(18 20 48)\" fill=\"#7A5230\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <ellipse cx=\"80\" cy=\"48\" rx=\"11\" ry=\"21\" transform=\"rotate(-18 80 48)\" fill=\"#7A5230\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <circle cx=\"50\" cy=\"54\" r=\"30\" fill=\"#D6A476\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <ellipse cx=\"50\" cy=\"66\" rx=\"17\" ry=\"12\" fill=\"#FFFAE8\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <ellipse cx=\"50\" cy=\"60\" rx=\"6.5\" ry=\"5\" fill=\"#1F2430\"/>\n    <path d=\"M50 65 Q46 71 40 68 M50 65 Q54 71 60 68\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n    <circle cx=\"38\" cy=\"48\" r=\"4\" fill=\"#1F2430\"/><circle cx=\"62\" cy=\"48\" r=\"4\" fill=\"#1F2430\"/>\n    <circle cx=\"39.5\" cy=\"46.5\" r=\"1.3\" fill=\"#FFFFFF\"/><circle cx=\"63.5\" cy=\"46.5\" r=\"1.3\" fill=\"#FFFFFF\"/></svg>", "duck": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <path d=\"M20 56 L6 44 L24 42 Z\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <ellipse cx=\"48\" cy=\"64\" rx=\"34\" ry=\"24\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <circle cx=\"64\" cy=\"36\" r=\"18\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <path d=\"M80 31 L97 37 L80 43 Z\" fill=\"#F59E0B\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <circle cx=\"67\" cy=\"32\" r=\"3.6\" fill=\"#1F2430\"/>\n    <path d=\"M30 62 Q46 52 60 66 Q46 78 30 62 Z\" fill=\"#F2B705\" stroke=\"#1F2430\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/></svg>", "desk": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <rect x=\"30\" y=\"16\" width=\"40\" height=\"16\" rx=\"3\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <path d=\"M36 22 H64 M36 27 H56\" stroke=\"#8FB4FF\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n    <rect x=\"16\" y=\"62\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#7A5230\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"76\" y=\"62\" width=\"8\" height=\"28\" rx=\"2\" fill=\"#7A5230\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"24\" y=\"70\" width=\"52\" height=\"5\" fill=\"#B98152\" stroke=\"#1F2430\" stroke-width=\"2.4\"/>\n    <rect x=\"14\" y=\"34\" width=\"72\" height=\"12\" rx=\"4\" fill=\"#B98152\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"22\" y=\"46\" width=\"56\" height=\"18\" rx=\"3\" fill=\"#D6A476\" stroke=\"#1F2430\" stroke-width=\"3\"/></svg>", "pig": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <path d=\"M25 38 L28 14 L48 26 Z\" fill=\"#EE7F96\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <path d=\"M75 38 L72 14 L52 26 Z\" fill=\"#EE7F96\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <circle cx=\"50\" cy=\"55\" r=\"30\" fill=\"#F7A8B8\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <circle cx=\"28\" cy=\"60\" r=\"5\" fill=\"#EE7F96\" opacity=\".55\"/><circle cx=\"72\" cy=\"60\" r=\"5\" fill=\"#EE7F96\" opacity=\".55\"/>\n    <ellipse cx=\"50\" cy=\"66\" rx=\"17\" ry=\"12\" fill=\"#EE7F96\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <ellipse cx=\"43\" cy=\"66\" rx=\"3.2\" ry=\"4.8\" fill=\"#1F2430\"/><ellipse cx=\"57\" cy=\"66\" rx=\"3.2\" ry=\"4.8\" fill=\"#1F2430\"/>\n    <circle cx=\"37\" cy=\"47\" r=\"4\" fill=\"#1F2430\"/><circle cx=\"63\" cy=\"47\" r=\"4\" fill=\"#1F2430\"/>\n    <circle cx=\"38.5\" cy=\"45.5\" r=\"1.3\" fill=\"#FFFFFF\"/><circle cx=\"64.5\" cy=\"45.5\" r=\"1.3\" fill=\"#FFFFFF\"/></svg>", "pen": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <g transform=\"rotate(28 50 54)\">\n      <path d=\"M40 70 L60 70 L50 94 Z\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n      <path d=\"M46 84 L54 84 L50 94 Z\" fill=\"#1F2430\"/>\n      <rect x=\"40\" y=\"20\" width=\"20\" height=\"52\" rx=\"4\" fill=\"#2563EB\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n      <rect x=\"37\" y=\"28\" width=\"26\" height=\"9\" rx=\"3\" fill=\"#8FB4FF\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n      <path d=\"M60 22 H67 V44 H60 Z\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/>\n    </g></svg>", "park": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <ellipse cx=\"50\" cy=\"86\" rx=\"42\" ry=\"8\" fill=\"#9AD8B6\"/>\n    <circle cx=\"78\" cy=\"22\" r=\"9\" fill=\"#FFD646\"/>\n    <rect x=\"25\" y=\"52\" width=\"8\" height=\"32\" rx=\"2\" fill=\"#7A5230\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <circle cx=\"29\" cy=\"40\" r=\"15\" fill=\"#2E9E6E\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <circle cx=\"41\" cy=\"34\" r=\"10\" fill=\"#2E9E6E\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"55\" y=\"58\" width=\"36\" height=\"6\" rx=\"2\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"55\" y=\"42\" width=\"36\" height=\"5\" rx=\"2\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"58\" y=\"47\" width=\"4\" height=\"11\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2\"/>\n    <rect x=\"84\" y=\"47\" width=\"4\" height=\"11\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2\"/>\n    <rect x=\"58\" y=\"64\" width=\"4\" height=\"14\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2\"/>\n    <rect x=\"84\" y=\"64\" width=\"4\" height=\"14\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2\"/></svg>", "queen": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <path d=\"M18 70 L12 26 L33 44 L50 18 L67 44 L88 26 L82 70 Z\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <rect x=\"16\" y=\"66\" width=\"68\" height=\"14\" rx=\"4\" fill=\"#F2B705\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <circle cx=\"12\" cy=\"26\" r=\"5.5\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <circle cx=\"50\" cy=\"18\" r=\"5.5\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <circle cx=\"88\" cy=\"26\" r=\"5.5\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <circle cx=\"33\" cy=\"73\" r=\"4.5\" fill=\"#DC4A30\"/><circle cx=\"50\" cy=\"73\" r=\"4.5\" fill=\"#2563EB\"/><circle cx=\"67\" cy=\"73\" r=\"4.5\" fill=\"#DC4A30\"/></svg>", "quilt": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <rect x=\"12\" y=\"16\" width=\"76\" height=\"70\" rx=\"9\" fill=\"#FFFAE8\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"19\" y=\"23\" width=\"27\" height=\"25\" rx=\"4\" fill=\"#8FB4FF\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"54\" y=\"23\" width=\"27\" height=\"25\" rx=\"4\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"19\" y=\"54\" width=\"27\" height=\"25\" rx=\"4\" fill=\"#F7A8B8\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"54\" y=\"54\" width=\"27\" height=\"25\" rx=\"4\" fill=\"#9AD8B6\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <path d=\"M50 21 V81 M17 51 H83\" stroke=\"#1F2430\" stroke-width=\"2.4\" stroke-dasharray=\"4 5\" stroke-linecap=\"round\" fill=\"none\"/></svg>", "quiz": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <rect x=\"18\" y=\"10\" width=\"64\" height=\"80\" rx=\"10\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"26\" y=\"18\" width=\"48\" height=\"64\" rx=\"6\" fill=\"#FFFAE8\"/>\n    <text x=\"50\" y=\"66\" text-anchor=\"middle\" font-family=\"Poppins\" font-weight=\"800\" font-size=\"54\" fill=\"#DC4A30\">?</text></svg>", "pizza": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <path d=\"M50 10 L86 78 Q50 92 14 78 Z\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <path d=\"M16 78 Q50 91 84 78\" fill=\"none\" stroke=\"#B98152\" stroke-width=\"9\" stroke-linecap=\"round\"/>\n    <circle cx=\"39\" cy=\"52\" r=\"7\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2.4\"/>\n    <circle cx=\"60\" cy=\"60\" r=\"7\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2.4\"/>\n    <circle cx=\"49\" cy=\"70\" r=\"6\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2.4\"/>\n    <circle cx=\"50\" cy=\"38\" r=\"4.5\" fill=\"#DC4A30\" stroke=\"#1F2430\" stroke-width=\"2.2\"/></svg>", "book": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <path d=\"M50 32 Q33 20 8 24 V78 Q33 74 50 86 Z\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <path d=\"M50 32 Q67 20 92 24 V78 Q67 74 50 86 Z\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <path d=\"M18 38 Q32 36 42 42 M18 50 Q32 48 42 54 M18 62 Q32 60 42 66\" fill=\"none\" stroke=\"#8FB4FF\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n    <path d=\"M58 42 Q68 36 82 38 M58 54 Q68 48 82 50 M58 66 Q68 60 82 62\" fill=\"none\" stroke=\"#8FB4FF\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n    <path d=\"M50 32 V86\" stroke=\"#1F2430\" stroke-width=\"3\"/></svg>", "banana": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <path d=\"M14 28 Q12 74 52 84 Q80 88 90 64 Q70 74 52 62 Q32 46 30 24 Q22 18 14 28 Z\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n    <path d=\"M14 28 Q20 24 26 28\" fill=\"none\" stroke=\"#7A5230\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n    <path d=\"M86 68 Q90 64 90 62\" fill=\"none\" stroke=\"#7A5230\" stroke-width=\"4\" stroke-linecap=\"round\"/>\n    <path d=\"M30 46 Q42 68 66 72\" fill=\"none\" stroke=\"#F2B705\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>", "bus": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <circle cx=\"28\" cy=\"74\" r=\"10\" fill=\"#1F2430\"/><circle cx=\"72\" cy=\"74\" r=\"10\" fill=\"#1F2430\"/>\n    <circle cx=\"28\" cy=\"74\" r=\"3.6\" fill=\"#FFFFFF\"/><circle cx=\"72\" cy=\"74\" r=\"3.6\" fill=\"#FFFFFF\"/>\n    <rect x=\"8\" y=\"24\" width=\"84\" height=\"46\" rx=\"10\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"16\" y=\"32\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#BFE3F7\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"41\" y=\"32\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#BFE3F7\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"66\" y=\"32\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#BFE3F7\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"8\" y=\"54\" width=\"84\" height=\"6\" fill=\"#DC4A30\"/>\n    <circle cx=\"84\" cy=\"60\" r=\"3.4\" fill=\"#FFFFFF\" stroke=\"#1F2430\" stroke-width=\"2\"/></svg>", "door": "<svg class=\"ic \" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" >\n    <rect x=\"24\" y=\"10\" width=\"52\" height=\"80\" rx=\"6\" fill=\"#B98152\" stroke=\"#1F2430\" stroke-width=\"3\"/>\n    <rect x=\"32\" y=\"18\" width=\"36\" height=\"26\" rx=\"3\" fill=\"#D6A476\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"32\" y=\"50\" width=\"36\" height=\"30\" rx=\"3\" fill=\"#D6A476\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <circle cx=\"69\" cy=\"50\" r=\"4.6\" fill=\"#FFD646\" stroke=\"#1F2430\" stroke-width=\"2.6\"/>\n    <rect x=\"14\" y=\"88\" width=\"72\" height=\"5\" rx=\"2.5\" fill=\"#1F2430\"/></svg>"};
+  var LET = {"b": "<svg class=\"lt \" viewBox=\"0 0 100 112\" xmlns=\"http://www.w3.org/2000/svg\" data-ch=\"b\" aria-label=\"b\" role=\"img\"><circle cx=\"54\" cy=\"63\" r=\"21\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"14.5\"/><line x1=\"33\" y1=\"12.5\" x2=\"33\" y2=\"84\" stroke=\"#2563EB\" stroke-width=\"14.5\" stroke-linecap=\"round\"/></svg>", "d": "<svg class=\"lt \" viewBox=\"0 0 100 112\" xmlns=\"http://www.w3.org/2000/svg\" data-ch=\"d\" aria-label=\"d\" role=\"img\"><circle cx=\"46\" cy=\"63\" r=\"21\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"14.5\"/><line x1=\"67\" y1=\"12.5\" x2=\"67\" y2=\"84\" stroke=\"#DC4A30\" stroke-width=\"14.5\" stroke-linecap=\"round\"/></svg>", "p": "<svg class=\"lt \" viewBox=\"0 0 100 112\" xmlns=\"http://www.w3.org/2000/svg\" data-ch=\"p\" aria-label=\"p\" role=\"img\"><circle cx=\"54\" cy=\"63\" r=\"21\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"14.5\"/><line x1=\"33\" y1=\"42\" x2=\"33\" y2=\"99.5\" stroke=\"#2563EB\" stroke-width=\"14.5\" stroke-linecap=\"round\"/></svg>", "q": "<svg class=\"lt \" viewBox=\"0 0 100 112\" xmlns=\"http://www.w3.org/2000/svg\" data-ch=\"q\" aria-label=\"q\" role=\"img\"><circle cx=\"46\" cy=\"63\" r=\"21\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"14.5\"/><line x1=\"67\" y1=\"42\" x2=\"67\" y2=\"99.5\" stroke=\"#DC4A30\" stroke-width=\"14.5\" stroke-linecap=\"round\"/></svg>"};
+  var LET_SOLID = {"b": "<svg class=\"lt \" viewBox=\"0 0 100 112\" xmlns=\"http://www.w3.org/2000/svg\" data-ch=\"b\" aria-label=\"b\" role=\"img\"><circle cx=\"54\" cy=\"63\" r=\"21\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"14.5\"/><line x1=\"33\" y1=\"12.5\" x2=\"33\" y2=\"84\" stroke=\"#1F2430\" stroke-width=\"14.5\" stroke-linecap=\"round\"/></svg>", "d": "<svg class=\"lt \" viewBox=\"0 0 100 112\" xmlns=\"http://www.w3.org/2000/svg\" data-ch=\"d\" aria-label=\"d\" role=\"img\"><circle cx=\"46\" cy=\"63\" r=\"21\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"14.5\"/><line x1=\"67\" y1=\"12.5\" x2=\"67\" y2=\"84\" stroke=\"#1F2430\" stroke-width=\"14.5\" stroke-linecap=\"round\"/></svg>", "p": "<svg class=\"lt \" viewBox=\"0 0 100 112\" xmlns=\"http://www.w3.org/2000/svg\" data-ch=\"p\" aria-label=\"p\" role=\"img\"><circle cx=\"54\" cy=\"63\" r=\"21\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"14.5\"/><line x1=\"33\" y1=\"42\" x2=\"33\" y2=\"99.5\" stroke=\"#1F2430\" stroke-width=\"14.5\" stroke-linecap=\"round\"/></svg>", "q": "<svg class=\"lt \" viewBox=\"0 0 100 112\" xmlns=\"http://www.w3.org/2000/svg\" data-ch=\"q\" aria-label=\"q\" role=\"img\"><circle cx=\"46\" cy=\"63\" r=\"21\" fill=\"none\" stroke=\"#1F2430\" stroke-width=\"14.5\"/><line x1=\"67\" y1=\"42\" x2=\"67\" y2=\"99.5\" stroke=\"#1F2430\" stroke-width=\"14.5\" stroke-linecap=\"round\"/></svg>"};
+  var SPK = "<svg class=\"spkic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9H4z\" fill=\"currentColor\"/><path d=\"M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>";
+
+  var DATA = {
+    b: {up:true,  rule:'기둥은 왼쪽, 볼은 오른쪽', memo:'b, e, d를 쓰면 침대(bed)!', words:[['ball','공'],['bed','침대'],['bag','가방']]},
+    d: {up:true,  rule:'기둥은 오른쪽, 볼은 왼쪽', memo:'b와 d 사이에 e를 넣으면 침대(bed)!', words:[['dog','강아지'],['duck','오리'],['desk','책상']]},
+    p: {up:false, rule:'기둥은 왼쪽, 볼은 오른쪽', memo:'p는 pig(돼지)를 떠올려요!', words:[['pig','돼지'],['pen','펜'],['park','공원']]},
+    q: {up:false, rule:'기둥은 오른쪽, 볼은 왼쪽', memo:'q는 queen(여왕)을 떠올려요!', words:[['queen','여왕'],['quilt','이불'],['quiz','퀴즈']]}
+  };
+  var EXP = {
+    b:'b는 왼쪽 기둥이 위로 길고, 볼이 오른쪽에 있어요.',
+    d:'d는 오른쪽 기둥이 위로 길고, 볼이 왼쪽에 있어요.',
+    p:'p는 왼쪽 기둥이 아래로 내려가고, 볼이 오른쪽에 있어요.',
+    q:'q는 오른쪽 기둥이 아래로 내려가고, 볼이 왼쪽에 있어요.'
+  };
+  var QUIZ = [
+    {type:'shape', ans:'b'},
+    {type:'word', word:'pig', rest:'ig', kr:'돼지', icon:'pig', ans:'p'},
+    {type:'shape', ans:'d'},
+    {type:'word', word:'bed', rest:'ed', kr:'침대', icon:'bed', ans:'b'},
+    {type:'word', word:'queen', rest:'ueen', kr:'여왕', icon:'queen', ans:'q'},
+    {type:'shape', ans:'p'},
+    {type:'word', word:'duck', rest:'uck', kr:'오리', icon:'duck', ans:'d'},
+    {type:'word', word:'pen', rest:'en', kr:'펜', icon:'pen', ans:'p'},
+    {type:'shape', ans:'q'},
+    {type:'word', word:'bus', rest:'us', kr:'버스', icon:'bus', ans:'b'},
+    {type:'word', word:'dog', rest:'og', kr:'강아지', icon:'dog', ans:'d'},
+    {type:'word', word:'quilt', rest:'uilt', kr:'이불', icon:'quilt', ans:'q'}
+  ];
+  var ALL = QUIZ.map(function(_, i){ return i; });
+
+  function $(id){ return document.getElementById(id); }
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+  }
+
+  /* ── 영어 발음 (Web Speech API) ── */
+  var speechOK = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined');
+  var voice = null;
+  function loadVoices(){
+    if(!speechOK) return;
+    try{
+      var vs = window.speechSynthesis.getVoices() || [];
+      voice = vs.filter(function(v){ return /^en[-_]US/i.test(v.lang); })
+                .filter(function(v){ return /Google US English|Samantha|Jenny|Aria|Zira|Microsoft/i.test(v.name); })[0]
+           || vs.filter(function(v){ return /^en[-_]US/i.test(v.lang); })[0]
+           || vs.filter(function(v){ return /^en/i.test(v.lang); })[0] || null;
+    }catch(e){ voice = null; }
+  }
+  if(speechOK){
+    loadVoices();
+    if(window.speechSynthesis.onvoiceschanged !== undefined) window.speechSynthesis.onvoiceschanged = loadVoices;
+  }
+  function speak(text, el){
+    if(!speechOK){ toast('이 기기에서는 소리 듣기가 지원되지 않아요.'); return; }
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.8;
+      u.pitch = 1.05;
+      if(voice) u.voice = voice;
+      if(el){
+        el.classList.add('play');
+        setTimeout(function(){ el.classList.remove('play'); }, 800);
+      }
+      window.speechSynthesis.speak(u);
+    }catch(e){ toast('소리를 재생하지 못했어요.'); }
+  }
+
+  /* ── 탭 ── */
+  var viewLearn = $('viewLearn'), viewQuiz = $('viewQuiz');
+  var tabLearn = $('tabLearn'), tabQuiz = $('tabQuiz');
+  function showView(v){
+    var isL = (v === 'learn');
+    tabLearn.classList.toggle('on', isL);
+    tabQuiz.classList.toggle('on', !isL);
+    tabLearn.setAttribute('aria-selected', isL ? 'true' : 'false');
+    tabQuiz.setAttribute('aria-selected', isL ? 'false' : 'true');
+    viewLearn.classList.toggle('on', isL);
+    viewQuiz.classList.toggle('on', !isL);
+    if(!isL && !quizStarted) startQuiz(ALL, 'all');
+    window.scrollTo(0, 0);
+  }
+  tabLearn.addEventListener('click', function(){ showView('learn'); });
+  tabQuiz.addEventListener('click', function(){ showView('quiz'); });
+
+  /* ── 한눈에 보기 ── */
+  var curCh = 'b';
+  var detail = $('detail');
+  function selectLearn(ch){
+    curCh = ch;
+    var cards = document.querySelectorAll('.lcard');
+    for(var i = 0; i < cards.length; i++) cards[i].classList.toggle('on', cards[i].dataset.ch === ch);
+    var d = DATA[ch];
+    var coral = (ch === 'd' || ch === 'q');
+    detail.classList.toggle('coral', coral);
+    $('dLetter').innerHTML = LET[ch];
+    $('dTag').textContent = (d.up ? '↑ 위로 기둥' : '↓ 아래로 기둥');
+    $('dRule').innerHTML = '<i></i>' + d.rule;
+    $('dMemo').textContent = d.memo;
+    $('dWords').innerHTML = d.words.map(function(w){
+      return '<button class="wchip" type="button" data-w="' + w[0] + '">' + ICONS[w[0]] +
+             '<span class="w">' + w[0] + '</span><span class="kr">' + w[1] + '</span>' +
+             '<span class="spk">' + SPK + '소리 듣기</span></button>';
+    }).join('');
+  }
+  document.querySelectorAll('.lcard').forEach(function(c){
+    c.addEventListener('click', function(){ selectLearn(c.dataset.ch); });
+  });
+  $('dWords').addEventListener('click', function(e){
+    var chip = e.target.closest('.wchip');
+    if(!chip) return;
+    var w = chip.dataset.w;
+    speak(w, chip);
+  });
+  selectLearn('b');
+
+  /* ── 12문제 퀴즈 ── */
+  var qPlay = $('qPlay'), qDone = $('qDone');
+  var qCount = $('qCount'), qBar = $('qBar'), qScore = $('qScore');
+  var qType = $('qType'), qPrompt = $('qPrompt'), qOpts = $('qOpts'), qFb = $('qFb'), qNext = $('qNext');
+  var quiz = null, locked = false, quizStarted = false;
+
+  function startQuiz(list, mode){
+    quiz = {list: list.slice(), mode: mode, pos: 0, results: []};
+    locked = false;
+    quizStarted = true;
+    qDone.hidden = true;
+    qPlay.hidden = false;
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    locked = false;
+    var qi = quiz.list[quiz.pos];
+    var q = QUIZ[qi];
+    qType.textContent = (q.type === 'shape') ? '모양 찾기' : '첫 글자 채우기';
+    if(q.type === 'shape'){
+      qPrompt.innerHTML = '<div class="qinstr">이 모양과 똑같은 글자를 골라요.</div>' +
+                          '<div class="shape-tile">' + LET_SOLID[q.ans] + '</div>';
+    } else {
+      qPrompt.innerHTML = '<div class="wrow">' + ICONS[q.icon] +
+                          '<div class="wblank"><span class="blank"></span><span>' + q.rest + '</span></div></div>' +
+                          '<div class="wkr">' + q.kr + '</div>' +
+                          '<button class="hintbtn" id="hintBtn" type="button">' + SPK + '발음 듣기</button>';
+      var hb = $('hintBtn');
+      hb.addEventListener('click', function(){ speak(q.word, hb); });
+    }
+    qOpts.innerHTML = ['b','d','p','q'].map(function(ch){
+      return '<button class="opt" type="button" data-ch="' + ch + '" aria-label="' + ch + '">' + LET[ch] + '</button>';
+    }).join('');
+    qOpts.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){ answer(btn.dataset.ch, btn); });
+    });
+    qFb.className = 'fb';
+    qFb.innerHTML = '';
+    qNext.hidden = true;
+    qNext.onclick = null;
+    qCount.textContent = (quiz.pos + 1) + ' / ' + quiz.list.length;
+    qBar.style.width = (quiz.pos / quiz.list.length * 100) + '%';
+    qScore.textContent = '맞힘 ' + quiz.results.filter(function(r){ return r.ok; }).length;
+  }
+
+  function answer(ch, btn){
+    if(locked) return;
+    locked = true;
+    var qi = quiz.list[quiz.pos];
+    var q = QUIZ[qi];
+    var ok = (ch === q.ans);
+    quiz.results.push({qi: qi, chosen: ch, ok: ok});
+    qOpts.querySelectorAll('.opt').forEach(function(b){
+      if(b.dataset.ch === q.ans) b.classList.add('correct');
+      else if(b === btn) b.classList.add('wrong');
+      else b.classList.add('dim');
+      b.disabled = true;
+    });
+    qFb.className = 'fb show ' + (ok ? 'ok' : 'no');
+    if(q.type === 'shape'){
+      qFb.innerHTML = '<b>' + (ok ? '정답! 이 모양은 ' + q.ans + '예요.' : '아쉬워요! 정답은 ' + q.ans + '예요.') + '</b>' +
+                      '<span class="exp">' + EXP[q.ans] + '</span>';
+    } else {
+      qFb.innerHTML = '<b>' + (ok ? '정답! ' + q.word + '예요.' : '아쉬워요! 정답은 ' + q.ans + '예요.') + '</b>' +
+                      '<span class="exp">' + q.word + '(' + q.kr + ')의 첫 글자는 ' + q.ans + '. ' + EXP[q.ans] + '</span>';
+      if(ok) speak(q.word);
+    }
+    qBar.style.width = ((quiz.pos + 1) / quiz.list.length * 100) + '%';
+    qScore.textContent = '맞힘 ' + quiz.results.filter(function(r){ return r.ok; }).length;
+    qNext.hidden = false;
+    qNext.textContent = (quiz.pos === quiz.list.length - 1) ? '결과 보기' : '다음 문제';
+    qNext.onclick = function(){
+      quiz.pos++;
+      if(quiz.pos >= quiz.list.length) showResult();
+      else renderQuestion();
+    };
+  }
+
+  function showResult(){
+    qPlay.hidden = true;
+    qDone.hidden = false;
+    var total = quiz.list.length;
+    var right = quiz.results.filter(function(r){ return r.ok; }).length;
+    var wrong = quiz.results.filter(function(r){ return !r.ok; });
+    var ratio = right / total;
+    $('doneScore').innerHTML = right + ' <small>/ ' + total + '</small>';
+    var msg, sub;
+    if(ratio === 1){ msg = '완벽해요! b, d, p, q를 모두 구분했어요.'; sub = '한 번 더 풀면 더 빨라져요.'; }
+    else if(ratio >= 0.75){ msg = '잘했어요! 조금만 더 연습하면 완벽해요.'; sub = '틀린 문제만 다시 풀어 봐요.'; }
+    else if(ratio >= 0.5){ msg = '좋아요! 틀린 문제만 다시 풀어 봐요.'; sub = '한눈에 보기에서 모양을 한 번 더 확인해요.'; }
+    else { msg = '괜찮아요. 한눈에 보기에서 모양을 다시 익혀 봐요.'; sub = 'b, e, d 침대와 p는 pig, q는 queen을 떠올려요.'; }
+    $('doneMsg').textContent = msg;
+    $('doneSub').textContent = sub;
+
+    var best = 0;
+    try{
+      if(quiz.mode === 'all'){
+        var prev = parseInt(localStorage.getItem('bdpq.best.v1') || '0', 10);
+        if(right > prev){ localStorage.setItem('bdpq.best.v1', String(right)); prev = right; }
+        best = prev;
+      } else {
+        best = parseInt(localStorage.getItem('bdpq.best.v1') || '0', 10);
+      }
+    }catch(e){ best = 0; }
+    $('doneBest').textContent = (quiz.mode === 'all') ? ('최고 기록 ' + best + ' / 12') : '틀린 문제 다시 풀기';
+
+    var wb = $('doneWrong');
+    if(wrong.length){
+      wb.hidden = false;
+      wb.innerHTML = '<h3>틀린 문제 ' + wrong.length + '개</h3>' + wrong.map(function(r){
+        var q = QUIZ[r.qi];
+        var disp, label;
+        if(q.type === 'shape'){
+          disp = '<span class="wq">' + LET_SOLID[q.ans] + '</span>';
+          label = '모양 맞히기';
+        } else {
+          disp = '<span class="wq"><span class="mini"></span>' + q.rest + '</span>';
+          label = q.word + ' (' + q.kr + ')';
+        }
+        return '<div class="wrongitem">' + disp + '<span>' + label + '</span>' +
+               '<span class="wa">내 답 <b>' + r.chosen + '</b> / 정답 <i>' + q.ans + '</i></span></div>';
+      }).join('');
+      $('retryBtn').hidden = false;
+    } else {
+      wb.hidden = true;
+      $('retryBtn').hidden = true;
+    }
+  }
+  $('retryBtn').addEventListener('click', function(){
+    var wrong = quiz.results.filter(function(r){ return !r.ok; }).map(function(r){ return r.qi; });
+    if(wrong.length) startQuiz(wrong, 'retry');
+  });
+  $('againBtn').addEventListener('click', function(){ startQuiz(ALL, 'all'); });
+  $('doneLearnBtn').addEventListener('click', function(){ showView('learn'); });
+
+  /* 테스트/검증용 읽기 전용 노출 (동작에는 쓰지 않음) */
+  window.__bdpq = {
+    get quiz(){ return quiz; },
+    get current(){ return quiz ? QUIZ[quiz.list[quiz.pos]] : null; },
+    QUIZ: QUIZ,
+    EXP: EXP,
+    DATA: DATA,
+    speak: speak
+  };
+})();
+</script>
+</body>
+</html>
